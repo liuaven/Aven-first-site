@@ -275,6 +275,15 @@ input,textarea,select{font-family:inherit}
   border-radius:9px;background:transparent;color:var(--text-soft);font-size:12.5px;cursor:pointer
 }
 .aa-reset:hover{border-color:var(--line-strong);color:var(--text)}
+.aa-book{
+  width:100%;display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:11px;background:transparent;cursor:pointer;
+  color:var(--text);font-family:inherit;text-align:left
+}
+.aa-book:hover{border-color:var(--line-strong);background:var(--hover)}
+.aa-book b{display:block;font-size:13px;font-weight:600}
+.aa-book i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+.aa-book .aa-book-go{margin-left:auto;color:var(--muted);font-size:15px}
 
 /* ===== 目录抽屉 / 全文搜索（右侧滑出） ===== */
 .toc-mask{
@@ -438,13 +447,31 @@ input,textarea,select{font-family:inherit}
 }
 .pblock:hover .psum-btn,.psum-btn.show{opacity:1}
 .psum-btn:hover{color:var(--accent)}
+@media(hover:none){.psum-btn{opacity:.62}}
 .psum-close{display:block;margin:7px 0 0;border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;padding:0}
 .psum-close:hover{color:var(--accent)}
 .psum{
-  margin:.5em 0 1.7em;padding:10px 13px;border-left:2px solid var(--line-strong);
-  background:var(--bg-alt);border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.85;color:var(--text-soft);
+  margin:.5em 0 1.7em;padding:11px 14px;border-left:3px solid var(--accent);
+  background:var(--bg-alt);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.85;color:var(--text);
   font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif
 }
+.psum-h{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.psum-h .psum-close{margin:0 0 0 auto;font-size:11px}
+.psum-tt{font-size:11px;letter-spacing:.08em;color:var(--accent)}
+.psum-src{font-size:10.5px;color:var(--muted)}
+.psum-cn{color:var(--text)}
+.psum-load{font-size:12px;color:var(--muted)}
+.psum-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.psum-ai,.psum-again{
+  border:1px solid var(--line);background:var(--panel);color:var(--text-soft);
+  font-size:11px;line-height:1;padding:5px 9px;border-radius:6px;cursor:pointer;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif
+}
+.psum-aitr{border-style:dashed}
+.psum-ai:hover{color:var(--accent);border-color:var(--accent)}
+.psum-again:hover{color:var(--text)}
+.psum-ai-out{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13px;line-height:1.8;color:var(--text)}
+.psum-ai-out b{color:var(--accent);font-weight:600;margin-right:6px}
 /* 词汇进度 */
 .stat-row{display:flex;align-items:center;gap:10px;margin:9px 0}
 .stat-row .lb{width:104px;font-size:12.5px;color:var(--text-soft);flex:0 0 104px}
@@ -467,6 +494,11 @@ input,textarea,select{font-family:inherit}
 .reader .mark.b{background:var(--mark-b)}
 .reader .mark.p{background:var(--mark-p)}
 .reader .mark.has-note{border-bottom:1.5px dotted var(--accent)}
+.reader .mark.mark-flash{animation:mkFlash 1.2s ease-out}
+@keyframes mkFlash{
+  0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+  100%{box-shadow:0 0 0 3px transparent}
+}
 .reader-foot{text-align:center;color:var(--muted);font-size:11.5px;padding:30px 0 0;border-top:1px solid var(--line);margin-top:20px}
 
 /* 阅读字体由 --reader-font 变量驱动（Aa 面板可选 Georgia / Times / Palatino / Charter） */
@@ -492,6 +524,39 @@ input,textarea,select{font-family:inherit}
 .selbar .dot.g{background:var(--mark-g)}
 .selbar .dot.b{background:var(--mark-b)}
 .selbar .dot.p{background:var(--mark-p)}
+.selbar .dot.on{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--accent)}
+.selbar .sb-tag{font-size:11px;color:var(--muted);padding:0 4px 0 6px;white-space:nowrap}
+.selbar button.sb-del{color:#c0392b}
+.selbar button.sb-del:hover{background:rgba(192,57,43,.1)}
+
+/* 划线的快捷卡片：点划线就出来 */
+#mkcard{
+  position:fixed;z-index:255;display:none;width:236px;box-sizing:border-box;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);padding:9px 10px
+}
+#mkcard.open{display:block}
+#mkcard .mk-q{font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:8px;max-height:54px;overflow:hidden}
+#mkcard .mk-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#mkcard .mk-lb{font-size:11px;color:var(--muted)}
+#mkcard .mk-dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.14);cursor:pointer}
+#mkcard .mk-dot.y{background:var(--mark-y)}
+#mkcard .mk-dot.g{background:var(--mark-g)}
+#mkcard .mk-dot.b{background:var(--mark-b)}
+#mkcard .mk-dot.p{background:var(--mark-p)}
+#mkcard .mk-dot.on{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--accent)}
+#mkcard .mk-btns{display:flex;gap:6px;flex-wrap:wrap}
+#mkcard .mk-btns button{
+  flex:1 1 0;min-width:52px;border:1px solid var(--line);background:transparent;color:var(--text);
+  border-radius:6px;padding:5px 4px;font-size:12px;cursor:pointer;white-space:nowrap
+}
+#mkcard .mk-btns button:hover{background:var(--bg-alt)}
+#mkcard .mk-btns button.danger{color:#c0392b;border-color:rgba(192,57,43,.35)}
+#mkcard .mk-btns button.primary-s{background:var(--accent-soft);border-color:var(--accent);font-weight:500}
+#mkcard .mk-note{
+  font-size:12px;line-height:1.65;color:var(--text);background:var(--bg-alt);
+  border-radius:6px;padding:6px 8px;margin-bottom:8px;max-height:76px;overflow:hidden;white-space:pre-wrap
+}
 
 /* ========== 抽屉 ========== */
 .drawer{
@@ -518,6 +583,90 @@ input,textarea,select{font-family:inherit}
 }
 .ana-src{font-family:Georgia,serif;font-size:15.5px;line-height:1.9;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .ana-sec{margin-bottom:16px}
+/* ========== 精读弹窗（和查词卡同一套视觉，居中偏上） ========== */
+#acard{position:fixed;inset:0;z-index:470;display:none}
+#acard.open{display:block}
+.ac-bg{position:absolute;inset:0;background:rgba(38,32,24,.20)}
+.ac-card{
+  position:absolute;left:50%;transform:translateX(-50%);top:11vh;
+  width:360px;max-width:calc(100vw - 24px);
+  max-height:min(66vh,580px);display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 18px 48px rgba(46,36,20,.24);overflow:hidden;
+  animation:wcIn .16s ease;transition:max-height .26s ease,top .26s ease
+}
+.ac-card.wide{max-height:min(84vh,780px);top:7vh}
+.ac-head{
+  flex:0 0 auto;padding:14px 40px 11px 17px;border-bottom:1px solid var(--line);
+  font-family:Georgia,"Times New Roman",serif;font-size:12.5px;line-height:1.62;
+  color:var(--text-soft);max-height:84px;overflow-y:auto;overscroll-behavior:contain
+}
+.ac-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:13px 17px 16px}
+.ac-foot{
+  flex:0 0 auto;padding:9px 12px 10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;background:var(--panel)
+}
+.ac-foot .ac-hint{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ac-btn{
+  border:1px solid var(--line-strong);background:transparent;color:var(--text-soft);
+  font-size:11.5px;padding:5px 11px;border-radius:8px;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap
+}
+.ac-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ac-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.ac-btn.primary:hover{opacity:.9;color:#fff}
+.ac-lb{
+  font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 6px;
+  display:flex;align-items:center;gap:7px
+}
+.ac-lb::after{content:'';flex:1;height:1px;background:var(--line)}
+.ac-sec{margin-bottom:13px}
+.ac-sec:last-child{margin-bottom:0}
+/* 断句：每段之间一根竖线 */
+.ac-dj{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:2.05;color:var(--text)}
+.ac-dj .ac-seg{border-bottom:1px solid transparent}
+.ac-bar{
+  display:inline-block;width:2px;height:12px;margin:0 7px;vertical-align:-1px;
+  background:var(--accent);opacity:.72;border-radius:1px
+}
+/* 主干 */
+.ac-zg{
+  font-size:12.5px;line-height:1.7;color:var(--text);
+  background:var(--accent-soft);border-radius:8px;padding:8px 10px
+}
+/* 修饰成分 */
+.ac-xs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ac-xs li{display:flex;gap:7px;font-size:12px;line-height:1.65;color:var(--text-soft)}
+.ac-xs .n{
+  flex:0 0 auto;color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums;
+  padding-top:2px;min-width:11px
+}
+/* 难点 */
+.ac-nd{
+  font-size:11.5px;line-height:1.7;color:var(--text-soft);
+  border-left:2px solid var(--mark-y);padding-left:9px
+}
+.ac-nd p{margin:0 0 5px}
+.ac-nd p:last-child{margin:0}
+.ac-cache{font-size:10.5px;color:var(--muted);margin:0 0 9px}
+.ac-loading{font-size:12px;color:var(--muted);padding:10px 0}
+#ac-more-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+#ac-more-box .ac-cap{
+  font-size:10px;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;
+  display:flex;align-items:center;gap:7px
+}
+#ac-more-box .ac-cap::after{content:'';flex:1;height:1px;background:var(--line)}
+#ac-more-box .ana-sec{font-size:12px;line-height:1.7}
+#ac-more-box .ana-sec .lb{font-size:10.5px}
+#ac-more-box .ana-sec .txt{font-size:12.5px;line-height:1.75}
+
+.ana-tabs{display:flex;gap:6px;margin-bottom:14px}
+.ana-tabs button{
+  border:1px solid var(--line);background:transparent;color:var(--text-soft);
+  font-size:12.5px;padding:5px 13px;border-radius:7px;cursor:pointer
+}
+.ana-tabs button:hover{background:var(--bg-alt)}
+.ana-tabs button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:500}
 .ana-sec[data-k]{
   padding:11px 13px 12px 13px;border-left:4px solid var(--bar);
   background:var(--tint);border-radius:0 9px 9px 0
@@ -528,6 +677,14 @@ input,textarea,select{font-family:inherit}
 .ana-sec[data-k="sw"]{--bar:#ec4899;--tint:rgba(236,72,153,0.05)}
 .ana-sec[data-k="rw"]{--bar:#10b981;--tint:rgba(16,185,129,0.05)}
 .ana-sec[data-k="jg"]{--bar:#6b7280;--tint:rgba(107,114,128,0.05)}
+.ana-sec[data-k="dj"]{--bar:#0ea5a4;--tint:rgba(14,165,164,0.06)}
+.ana-sec[data-k="zg"]{--bar:#ef4444;--tint:rgba(239,68,68,0.05)}
+.ana-sec[data-k="xs"]{--bar:#84cc16;--tint:rgba(132,204,22,0.06)}
+.ana-sec[data-k="nd"]{--bar:#a855f7;--tint:rgba(168,85,247,0.05)}
+[data-theme="focus"] .ana-sec[data-k="dj"],[data-theme="quiet"] .ana-sec[data-k="dj"]{--tint:rgba(14,165,164,0.16)}
+[data-theme="focus"] .ana-sec[data-k="zg"],[data-theme="quiet"] .ana-sec[data-k="zg"]{--tint:rgba(239,68,68,0.15)}
+[data-theme="focus"] .ana-sec[data-k="xs"],[data-theme="quiet"] .ana-sec[data-k="xs"]{--tint:rgba(132,204,22,0.15)}
+[data-theme="focus"] .ana-sec[data-k="nd"],[data-theme="quiet"] .ana-sec[data-k="nd"]{--tint:rgba(168,85,247,0.15)}
 [data-theme="focus"] .ana-sec[data-k="yq"],[data-theme="quiet"] .ana-sec[data-k="yq"]{--tint:rgba(74,144,217,0.15)}
 [data-theme="focus"] .ana-sec[data-k="zz"],[data-theme="quiet"] .ana-sec[data-k="zz"]{--tint:rgba(139,92,246,0.15)}
 [data-theme="focus"] .ana-sec[data-k="ty"],[data-theme="quiet"] .ana-sec[data-k="ty"]{--tint:rgba(245,158,11,0.15)}
@@ -585,6 +742,12 @@ input,textarea,select{font-family:inherit}
 .note-item .nh i{font-style:normal;font-size:11px;color:var(--muted);margin-left:auto}
 .note-item .q{font-family:Georgia,serif;font-size:13.5px;line-height:1.8;color:var(--text);border-left:2px solid var(--mark-y);padding-left:10px;margin-bottom:8px}
 .note-item .nn{font-size:12.5px;color:var(--text-soft);line-height:1.7}
+.note-item .nn-full{display:none;font-size:12.5px;color:var(--text);line-height:1.75;white-space:pre-wrap}
+.note-item.open .nn{display:none}
+.note-item.open .nn-full{display:block}
+.note-item .note-foot{display:none;margin-top:10px}
+.note-item.open .note-foot{display:flex;gap:8px;align-items:center}
+.note-item .note-foot .hint{font-size:11.5px;color:var(--muted)}
 
 /* ========== 设置 ========== */
 .field{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -644,6 +807,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   opacity:0;pointer-events:none;transition:opacity .16s;max-width:76vw
 }
 #toast.on{opacity:.94}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}
+#toast .toast-act{
+  border:0;border-radius:6px;padding:4px 10px;font-size:12.5px;cursor:pointer;
+  background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg);font-weight:600
+}
+#toast .toast-act:hover{background:color-mix(in srgb,var(--bg) 34%,transparent)}
+/* 搜索定位条 */
+.snav{
+  position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(6px);z-index:520;
+  display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 20px var(--shadow);
+  font-size:11.5px;color:var(--text-soft);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s
+}
+.snav.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.snav-n{letter-spacing:.04em;white-space:nowrap}
+.snav-txt{
+  max-width:min(46vw,360px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--muted);font-size:11px;padding-left:2px;
+  border-left:1px solid var(--line);margin-left:4px;padding-left:10px
+}
+.snav-b{
+  border:0;background:transparent;color:var(--text-soft);font-size:12px;line-height:1;
+  padding:5px 8px;border-radius:999px;cursor:pointer;font-family:inherit
+}
+.snav-b:hover{background:var(--hover);color:var(--accent)}
+.snav-back{border:1px solid var(--line-strong);margin:0 2px;font-size:11.5px}
+.snav-x{font-size:13px;padding:4px 7px;color:var(--muted)}
+/* 搜索命中的那个词：浏览器原生高亮，2.6 秒后自动退掉 */
+::highlight(avr-srch){background-color:rgba(255,214,102,.55);color:inherit}
+[data-theme="quiet"] ::highlight(avr-srch){background-color:rgba(214,168,48,.4)}
 .speakbar{
   position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:550;
   display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
@@ -661,6 +855,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   .page{padding:24px 20px 120px}
   .reader-wrap{padding:20px 20px 120px}
   .stats{grid-template-columns:1fr}
+  .snav{max-width:calc(100vw - 24px)}
+  .snav-txt{display:none}
 }
 
 /* =====================================================================
@@ -855,31 +1051,126 @@ body.r-on .tabbar{display:none}
   border-bottom:1px solid var(--line);transition:transform .24s ease
 }
 .r-bar.hide{transform:translateY(-102%)}
-.r-top{display:flex;align-items:center;gap:8px;padding:9px 14px;min-height:52px}
+.r-top{display:flex;align-items:center;gap:6px;padding:0 12px;height:44px;min-height:44px}
 .r-back{
   border:0;background:transparent;color:var(--text-soft);font-size:13px;cursor:pointer;
-  padding:6px 8px;border-radius:8px;white-space:nowrap
+  height:30px;padding:0 6px;border-radius:8px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;flex:0 0 auto
 }
 .r-back:hover{background:var(--hover);color:var(--text)}
-.r-mid{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
-.r-mid .r-t{font-size:13px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r-mid i{font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.r-tools{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
-.r-tools .chip{padding:5px 9px;font-size:11.5px;display:flex;align-items:center;gap:4px}
-.r-tools .chip.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.aa-btn{
-  width:30px;height:30px;padding:0 !important;border-radius:50% !important;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-weight:600;letter-spacing:0;flex:0 0 auto
+.r-back .rb-tx{display:none}
+/* 左上角「标注」：当前这本书的划线 + 笔记，点一行就直接跳到那道划线 */
+.r-mark{
+  position:relative;border:0;background:transparent;color:var(--text-soft);cursor:pointer;
+  width:30px;height:30px;border-radius:8px;padding:0;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .16s,color .16s
 }
+.r-mark:hover{background:var(--hover);color:var(--text)}
+.r-mark svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.r-mark b{
+  position:absolute;top:0;right:-2px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:9.5px;font-weight:600;line-height:14px;text-align:center;
+  font-variant-numeric:tabular-nums
+}
+.r-mark b[hidden]{display:none}
+/* 标注面板：贴左上角按钮下方展开，点外面收起 */
+.mkpop{
+  position:fixed;z-index:560;top:52px;left:10px;box-sizing:border-box;
+  width:min(384px,calc(100vw - 20px));max-height:min(68vh,560px);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 38px rgba(0,0,0,.16);padding:10px 8px 8px;
+  animation:vpIn .14s ease-out
+}
+.mkpop[hidden]{display:none}
+.mkpop .mph{display:flex;align-items:center;gap:8px;padding:0 4px 8px}
+.mkpop .mph b{font-size:12px;font-weight:600;color:var(--text-soft);letter-spacing:.02em;flex:1}
+.mkpop .mph button{
+  border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;
+  cursor:pointer;padding:2px 4px;border-radius:6px;font-family:inherit
+}
+.mkpop .mph button:hover{background:var(--hover);color:var(--text)}
+/* 标注列表 */
+.mkf{display:flex;gap:6px;margin:0 0 10px}
+.mkl{display:flex;flex-direction:column;gap:1px}
+.mki{display:flex;gap:9px;padding:9px 8px;border-radius:9px;cursor:pointer;align-items:stretch}
+.mki:hover{background:var(--hover)}
+.mkd{flex:0 0 auto;width:4px;border-radius:2px;background:var(--mark-y);filter:saturate(1.55) brightness(.95)}
+.mkd.g{background:var(--mark-g)}
+.mkd.b{background:var(--mark-b)}
+.mkd.p{background:var(--mark-p)}
+.mkt{min-width:0;flex:1}
+.mkq{
+  font-family:Georgia,serif;font-size:13px;line-height:1.6;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+.mkn{
+  margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+.r-mid{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;padding:0 2px}
+.r-mid .r-t{font-size:12.5px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(24ch,42vw)}
+.r-mid i{font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.r-tools{display:flex;align-items:center;gap:1px;flex-wrap:nowrap;flex:0 0 auto;position:relative}
+/* 顶栏图标按钮：统一 1.5px 线条、currentColor，状态靠底色而不是边框 */
+.tb{
+  position:relative;border:0;background:transparent;color:var(--text-soft);cursor:pointer;
+  width:34px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:0;font-size:12px;font-weight:500;transition:background .16s,color .16s
+}
+.tb:hover{background:var(--hover);color:var(--text)}
+.tb.on{color:var(--accent)}
+.tb[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
+.tb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tb .tb-tx{display:none}
+.tb[data-dot="1"]::after{
+  content:'';position:absolute;top:7px;right:6px;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 2px var(--bg)
+}
+.tb.aa-btn{font-size:13px;font-weight:600;letter-spacing:0}
+@media(min-width:1024px){.tb{width:auto;padding:0 9px}.tb .tb-tx{display:inline}}
+@media(min-width:900px){.r-back .rb-tx{display:inline}}
+
+/* 词汇辅助浮层：挂在工具栏上做绝对定位，天然不会越出屏幕 */
+.vp{
+  position:absolute;z-index:80;width:238px;padding:6px;border-radius:14px;display:none;
+  box-sizing:border-box;top:calc(100% + 5px);right:0;left:auto;
+  background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.16)
+}
+.vp.open{display:block;animation:vpIn .14s ease-out}
+@keyframes vpIn{from{opacity:0}to{opacity:1}}
+.vp-act{
+  width:100%;display:flex;align-items:flex-start;gap:8px;text-align:left;border:0;background:transparent;
+  color:var(--text);cursor:pointer;padding:9px;border-radius:10px;font:inherit
+}
+.vp-act:hover{background:var(--hover)}
+.vp-act svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;flex:0 0 auto}
+.vp-act b{display:block;font-size:12.5px;font-weight:600;line-height:1.35}
+.vp-act i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.vp-sep{height:1px;background:var(--line);margin:5px 8px}
+.vp-lb{font-size:10.5px;color:var(--muted);padding:3px 10px 2px;letter-spacing:.04em}
+.vp-opt{
+  width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text-soft);
+  font-size:12.5px;cursor:pointer;padding:7px 10px;border-radius:8px;text-align:left;font-family:inherit
+}
+.vp-opt:hover{background:var(--hover);color:var(--text)}
+.vp-opt .vp-rd{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:0 0 auto;position:relative}
+.vp-opt.on{color:var(--text);font-weight:600}
+.vp-opt.on .vp-rd{border-color:var(--accent)}
+.vp-opt.on .vp-rd::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--accent)}
+.vp-stat{
+  width:100%;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);
+  font-size:11.5px;cursor:pointer;padding:8px 10px;border-radius:8px;text-align:left;font-family:inherit
+}
+.vp-stat:hover{background:var(--hover);color:var(--text)}
+.vp-stat b{color:var(--text);font-weight:600}
+.vp-stat svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;flex:0 0 auto}
+.vp-stat .vp-more{margin-left:auto;opacity:.55}
 @media(max-width:767px){
-  .r-tools .c-tx{display:none}
-  .r-tools{gap:2px}
-  .r-tools .chip{padding:6px 7px;font-size:13px}
-  .r-tools #r-find{display:none}
-  .r-tools .chip.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-  .r-top{padding:7px 10px}
-  .r-back{font-size:12.5px;padding:6px 4px}
+  .r-top{padding:0 8px;gap:2px}
+  .r-back{font-size:12.5px;padding:0 4px}
+}
+@media(max-width:480px){
+  .r-mid .r-t{display:none}
 }
 .r-wrap{flex:1;display:flex;min-height:0;position:relative}
 .r-main{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-gutter:stable both-edges}
@@ -932,7 +1223,10 @@ body.r-on .tabbar{display:none}
   }
   .drawer header{padding-top:16px}
   .drawer .dbody{padding:14px 18px 40px}
-  .selbar{max-width:94vw;overflow-x:auto}
+  .selbar{max-width:96vw;flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:2px;padding:3px}
+  .selbar button{font-size:11.5px;padding:5px 6px}
+  .selbar .dots{padding:0 3px;gap:4px}
+  .selbar .dot{width:11px;height:11px}
 }
 @media(max-width:400px){.shelf-brand b{font-size:23px}.shelf-search{max-width:none}}
 
@@ -984,12 +1278,50 @@ body.r-on .tabbar{display:none}
 .wc-dict .d{font-size:13px;line-height:1.72;color:var(--text);margin-bottom:3px;display:flex;gap:6px}
 .wc-dict .d i{font-family:Georgia,serif;font-style:normal;color:var(--muted);font-size:10.5px;padding-top:3px;flex:0 0 auto}
 .wc-dict .eg{font-family:Georgia,serif;font-size:12px;line-height:1.65;color:var(--text-soft);font-style:italic;margin:2px 0 6px 16px}
-.wc-ctx{background:#fdf6de;border:1px solid #efe2ba;border-radius:12px;padding:12px 13px 11px;margin:0 0 15px}
-.wc-ctx .wc-lb{color:#a5873f}
-.wc-ctx .wc-lb::after{background:#eadcb4}
-.wc-ctx .t{font-size:13px;line-height:1.78;color:#5a4a25}
-.wc-ctx .t.off{color:#8a7a52;font-size:12px}
-.wc-ctx .q{margin-top:9px;padding-top:8px;border-top:1px dashed #e5d6ab;font-family:Georgia,serif;font-size:11.5px;line-height:1.7;color:#8b7544;font-style:italic}
+/* 查词卡：本句译文（免费机翻，不耗 AI） */
+.wc-sent{background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:11px 12px 12px;margin:0 0 15px}
+.wc-sent-tog{
+  display:flex;width:100%;align-items:center;gap:6px;margin:0;padding:0;border:0;background:transparent;
+  color:var(--text-soft);font-size:11px;letter-spacing:.06em;cursor:pointer;text-align:left;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif
+}
+.wc-sent-tog:hover{color:var(--accent)}
+.wc-sent-tog .wc-caret{margin-left:auto;font-size:10px;color:var(--muted);transition:transform .18s}
+.wc-sent.open .wc-sent-tog{margin-bottom:9px}
+.wc-sent.open .wc-sent-tog .wc-caret{transform:rotate(180deg)}
+.wc-sent .wc-lb{margin-bottom:8px}
+.wc-sent .wc-src{font-size:10px;letter-spacing:0;color:var(--muted);opacity:.85}
+.wc-sent .q{font-family:Georgia,serif;font-size:12px;line-height:1.7;color:var(--text-soft);font-style:italic;margin-bottom:7px}
+.wc-sent .cn{font-size:13.5px;line-height:1.8;color:var(--text)}
+.wc-sent .cn.pending{font-size:12px;color:var(--muted)}
+.wc-retry{border:1px solid var(--line);background:transparent;color:var(--text-soft);font-size:11px;border-radius:6px;padding:1px 8px;margin-left:6px;cursor:pointer}
+.wc-retry:hover{color:var(--accent);border-color:var(--accent)}
+/* 抽屉：译文 */
+.tr-note{font-size:11.5px;color:var(--muted);margin:-6px 0 14px}
+.tr-cn{font-size:15px;line-height:1.95;color:var(--text);white-space:pre-wrap;margin-bottom:16px}
+.tr-cn.pending{font-size:12.5px;color:var(--muted)}
+.tr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 词典释义标题行：左侧标题 + 右侧按需「象义」 */
+.wc-lb-row{gap:8px}
+.wc-lb-row>span:first-child{flex:0 0 auto}
+.wc-lex-btn{
+  flex:0 0 auto;border:1px dashed var(--line-strong);background:transparent;color:var(--muted);
+  font-size:10px;letter-spacing:.04em;border-radius:20px;padding:1px 8px;cursor:pointer;
+  font-family:inherit;line-height:1.7;transition:color .15s,border-color .15s
+}
+.wc-lex-btn:hover{color:var(--accent);border-color:var(--accent)}
+.wc-lex{
+  background:#fdf6de;border:1px solid #efe2ba;border-radius:10px;padding:9px 11px;
+  font-size:12.5px;line-height:1.75;color:#5a4a25;margin:0 0 11px
+}
+.wc-lex-lb{
+  display:inline-block;font-size:9.5px;letter-spacing:.12em;color:#a5873f;
+  border:1px solid #efe2ba;border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px
+}
+.wc-lex-ctx{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed #e5d6ab;color:#7a6534;font-size:12px}
+[data-theme="quiet"] .wc-lex{background:#2c2718;border-color:#453d22;color:#d8cba6}
+[data-theme="quiet"] .wc-lex-lb{color:#b39a5c;border-color:#453d22}
+[data-theme="quiet"] .wc-lex-ctx{color:#b39a5c;border-top-color:#453d22}
 .wc-add{
   width:100%;border:0;border-radius:10px;background:#6b4f37;color:#fff;
   font-size:13.5px;letter-spacing:.04em;padding:11px;cursor:pointer;font-family:inherit
@@ -998,10 +1330,6 @@ body.r-on .tabbar{display:none}
 .wc-add.on{background:var(--bg-alt);color:var(--text-soft);border:1px solid var(--line);cursor:default}
 .wc-add.on:hover{background:var(--bg-alt)}
 .wc-foot{font-size:10.5px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.6}
-[data-theme="quiet"] .wc-ctx{background:#2c2718;border-color:#453d22}
-[data-theme="quiet"] .wc-ctx .wc-lb{color:#b39a5c}
-[data-theme="quiet"] .wc-ctx .t{color:#d8cba6}
-[data-theme="quiet"] .wc-ctx .q{color:#a2936c;border-top-color:#453d22}
 [data-theme="quiet"] .wc-add{background:#8a6a48}
 [data-theme="quiet"] .wc-add:hover{background:#9a7853}
 @media(max-width:767px){
@@ -1067,9 +1395,10 @@ body.r-on .tabbar{display:none}
 </nav>
 
 <div class="selbar" id="selbar">
+  <span class="sb-tag" id="sb-tag" hidden>编辑划线</span>
   <button data-act="word">查词</button>
+  <button data-act="trans">译</button>
   <button data-act="analyze">精读解析</button>
-  <button data-act="longsent">长难句</button>
   <button data-act="speak">朗读</button>
   <button data-act="speakfrom">从此句</button>
   <span class="sep"></span>
@@ -1079,8 +1408,10 @@ body.r-on .tabbar{display:none}
     <i class="dot b" data-color="b" title="蓝色划线"></i>
     <i class="dot p" data-color="p" title="粉色划线"></i>
   </span>
-  <button data-act="note">笔记</button>
+  <button data-act="note" id="sb-note">笔记</button>
+  <button data-act="unmark" id="sb-unmark" class="sb-del" hidden>删除划线</button>
 </div>
+<div id="mkcard"></div>
 
 <aside class="drawer" id="drawer" hidden>
   <header>
@@ -1105,6 +1436,16 @@ body.r-on .tabbar{display:none}
   </div>
 </div>
 
+<div id="acard" hidden>
+  <div class="ac-bg" id="ac-bg"></div>
+  <div class="ac-card" id="ac-card" role="dialog" aria-label="精读解析">
+    <button class="wc-x" id="ac-x" aria-label="关闭">✕</button>
+    <div class="ac-head" id="ac-src"></div>
+    <div class="ac-body" id="ac-body"></div>
+    <div class="ac-foot" id="ac-foot"></div>
+  </div>
+</div>
+
 <div class="overlay" id="overlay" hidden>
   <div class="modal" id="modal"></div>
 </div>
@@ -1115,6 +1456,19 @@ body.r-on .tabbar{display:none}
 </div>
 
 <div id="toast"></div>
+
+<!-- 搜索定位条：跳到某一处后浮在顶部，可上一处/下一处/返回原处 -->
+<div class="snav" id="snav" hidden>
+  <span class="snav-n" id="snav-n"></span>
+  <span class="snav-txt" id="snav-txt"></span>
+  <button class="snav-b" data-snav="prev" title="上一处">‹</button>
+  <button class="snav-b" data-snav="next" title="下一处">›</button>
+  <button class="snav-b snav-back" data-snav="back">↩ 返回原处</button>
+  <button class="snav-b snav-x" data-snav="x" title="关闭">×</button>
+</div>
+
+<!-- 标注面板：从左上角按钮下方展开 -->
+<div class="mkpop" id="mkpop" hidden></div>
 
 <script>
 /* =======================================================================
@@ -1155,12 +1509,27 @@ function fmtDate(ts) {
   if (same) return '今天 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   return (d.getMonth() + 1) + '月' + d.getDate() + '日';
 }
-function toast(msg) {
+function toast(msg, actLabel, actFn) {
   const t = $('#toast');
-  t.textContent = msg;
+  t.classList.toggle('act', !!actLabel);
+  if (actLabel) {
+    t.innerHTML = '<span>' + esc(msg) + '</span>';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-act';
+    b.textContent = actLabel;
+    b.onclick = () => {
+      t.classList.remove('on', 'act');
+      clearTimeout(toast._t);
+      try { actFn(); } catch (e) { }
+    };
+    t.appendChild(b);
+  } else {
+    t.textContent = msg;
+  }
   t.classList.add('on');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+  toast._t = setTimeout(() => t.classList.remove('on'), actLabel ? 6000 : 2200);
 }
 function copy(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1220,8 +1589,9 @@ const SENT_RE = /[.!?]["'”’)\]]*(?=\s|$)/g;
 const DEFAULT = {
   settings: {
     theme: 'paper', font: 'georgia', fontSize: 0, lineHeight: 1.8, pageMode: 'scroll',
+    mode: 'read',
     cefr: 'B1', accent: 'en-US',
-    inlineGloss: true, vocabHighlight: true, clickTranslate: false,
+    inlineGloss: true, vocabHighlight: true,
     review: true, wise: true, level: 'CET4', test: null,
     bookTabs: ['入门', '初级', '中级', '进阶'], shelfTab: null,
     shelfView: 'grid', shelfCols: 6, coverMode: 'crop', shelfSort: 'recent',
@@ -1544,6 +1914,14 @@ function renderCounts() {
   set('c-later', S.items.filter(i => i.starred).length);
   set('c-vocab', Object.values(S.vocab).filter(v => v.status !== 'known').length);
   set('c-notes', S.marks.filter(m => m.note).length);
+  /* 顶栏「标注」的角标：只看当前这本 */
+  const rn = $('#r-mark-n');
+  if (rn) {
+    const n = (typeof currentItem !== 'undefined' && currentItem)
+      ? S.marks.filter(m => m.itemId === currentItem.id).length : 0;
+    rn.textContent = n > 99 ? '99+' : (n || '');
+    rn.hidden = !n;
+  }
 }
 
 /* ---------- 4. 书架首页 ---------- */
@@ -2005,6 +2383,9 @@ function aaPanelHTML() {
         '<div class="aa-fld"><div class="aa-lb">翻页方式</div><div class="pm-grid" id="aa-pm">' +
           A_MODES.map(([k, n, ic]) => '<button type="button" class="pm ' + (pageMode() === k ? 'on' : '') + '" data-pm="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg><span>' + n + '</span></button>').join('') +
         '</div></div>' +
+        '<button type="button" class="aa-book" id="aa-book">' +
+          '<span><b>编辑这本书</b><i>书名 / 作者 / 难度 / 封面</i></span><span class="aa-book-go">›</span>' +
+        '</button>' +
         '<button type="button" class="aa-reset" id="aa-reset">恢复默认设置</button>' +
       '</div>' +
     '</aside>';
@@ -2166,39 +2547,284 @@ function tocShowHits(q) {
     return name;
   };
   list.innerHTML = '<div class="toc-empty" style="padding:8px 10px 10px;text-align:left">找到 ' + hits.length + ' 处' +
-    (hits.length >= CAP ? '（只列前 ' + CAP + ' 条）' : '') + '</div>' +
-    hits.map(pos => {
+    (hits.length >= CAP ? '（只列前 ' + CAP + ' 条）' : '') + ' · 点一处直接跳到那个词</div>' +
+    hits.map((pos, k) => {
       const s = Math.max(0, pos - 48), e = Math.min(text.length, pos + q.length + 56);
       const pre = text.slice(s, pos).replace(/\s+/g, ' ');
       const hit = text.slice(pos, pos + q.length);
       const post = text.slice(pos + q.length, e).replace(/\s+/g, ' ');
       const ch = chapOf(pos);
-      return '<button class="toc-hit" data-hit="' + pos + '">' + (s > 0 ? '…' : '') +
+      return '<button class="toc-hit" data-hi="' + k + '">' + (s > 0 ? '…' : '') +
         esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post) + (e < text.length ? '…' : '') +
         (ch ? '<span class="th-c">' + esc(ch) + '</span>' : '') + '</button>';
     }).join('');
-  $$('#toc-list .toc-hit').forEach(b => b.onclick = () => { tocClose(); jumpTo(+b.dataset.hit); });
+  /* 这次搜索的命中列表交给定位条用 */
+  SRCH.hits = hits.slice();
+  SRCH.len = q.length;
+  SRCH.i = -1;
+  SRCH.back = null;
+  $$('#toc-list .toc-hit').forEach(b => b.onclick = () => { tocClose(); searchJump(+b.dataset.hi); });
 }
 /* 跳到字符位置：按当前翻页模式落到对应页 / 对应段落 */
-function jumpTo(pos) {
+function jumpTo(pos, opt) {
   const it = currentItem;
   if (!it) return;
+  if (typeof pos !== 'number' || !isFinite(pos)) return;   /* 别让 NaN 写进进度 */
   pos = clamp(Math.round(pos), 0, Math.max(0, (it.text || '').length - 1));
   it.pos = pos;
   it.progress = clamp(pos / totalChars(), 0, 1);
-  if (pageMode() !== 'scroll') {
+  /* 分页引擎内部用的是「压缩文本」坐标（段间只算 1 个字符），落页时用它更准 */
+  const nav = (opt && typeof opt.cpos === 'number') ? opt.cpos : pos;
+  if (pageMode() === 'cover') {
+    /* 覆盖翻页是另一套引擎（CV），不走 renderStage，得单独落页 */
+    if (!CV.pages.length) cvLayout(nav);
+    else cvRender(cvPageOfPos(nav), 0);
+  } else if (pageMode() !== 'scroll') {
     if (!PG.pages.length) PG.pages = computePages();
-    renderStage(pageOfPos(pos));
+    renderStage(pageOfPos(nav));
   } else {
-    restorePos({ pos: pos });
+    restorePos({ pos: nav });
   }
+  it.pos = pos;                       /* renderStage / cvRender 会把 pos 改回页首，这里复位 */
+  it.progress = clamp(pos / totalChars(), 0, 1);
   const pct = Math.round(it.progress * 100) + '%';
   const a = $('#r-prog'); if (a) a.textContent = pct;
   const b = $('#r-pos'); if (b) b.textContent = pct;
   updatePageNum();
   save();
-  flashAt(pos);
+  if (!(opt && opt.silent)) flashAt(pos);
   tocSyncActive();
+}
+
+/* ===== 搜索定位：跳到那一个词，而不是段落开头 ===== */
+const SRCH = { hits: [], len: 0, i: -1, back: null, timer: 0 };
+let hlTimer = 0, csTimer = 0;
+
+/* 在一次搜索的命中里跳第 i 处；第一次跳之前记住原来的位置 */
+function searchJump(i) {
+  const it = currentItem;
+  if (!it || !SRCH.hits.length) return;
+  SRCH.i = clamp(i, 0, SRCH.hits.length - 1);
+  if (!SRCH.back) {
+    const sc0 = $('#r-scroll');
+    SRCH.back = { pos: typeof it.pos === 'number' ? it.pos : 0, top: sc0 ? sc0.scrollTop : 0 };
+  }
+  const pos = SRCH.hits[SRCH.i];
+  const loc = posToLocal(pos);
+  const cpos = loc ? (paraOffsets()[loc.idx] || 0) + loc.from : pos;
+  jumpTo(pos, { silent: true, cpos: cpos });
+  /* 滚动模式下 jumpTo 是瞬时赋值，马上就能算准；翻页模式要等一帧，所以再补一次 */
+  const fire = () => { if (!locateHit(pos, SRCH.len, 3)) flashAt(pos); };
+  fire();
+  setTimeout(fire, 80);
+  snavShow();
+}
+function searchBack() {
+  const it = currentItem;
+  const back = SRCH.back;
+  if (!it || !back || typeof back.pos !== 'number' || !isFinite(back.pos)) { SRCH.back = null; snavHide(); return; }
+  SRCH.back = null;
+  /* 滚动模式只用「滚回那一段」，不走 jumpTo 的落页/重建（大书上会让正文重复渲染、甚至白屏） */
+  if (pageMode() === 'scroll') {
+    const sc = $('#r-scroll');
+    if (sc && typeof back.top === 'number' && isFinite(back.top)) {
+      /* 用像素快照归位：不依赖段落索引换算，长文本也不会漂 */
+      const want = back.top;
+      const put = () => { const s2 = $('#r-scroll'); if (s2 && Math.abs(s2.scrollTop - want) > 4) s2.scrollTop = want; };
+      sc.scrollTop = want;
+      lastTop = sc.scrollTop;
+      requestAnimationFrame(put);
+      setTimeout(put, 60);
+      setTimeout(put, 240);
+    } else {
+      jumpTo(back.pos, { silent: true });
+    }
+    it.pos = back.pos;
+    it.progress = clamp(back.pos / totalChars(), 0, 1);
+    save();
+  } else {
+    jumpTo(back.pos, { silent: true });
+  }
+  try { if (window.CSS && CSS.highlights) CSS.highlights.delete('avr-srch'); } catch (e) {}
+  clearTimeout(csTimer);
+  snavHide();
+  toast('已回到搜索前读到的位置');
+}
+function snavShow() {
+  const el = $('#snav'), n = $('#snav-n'), tx = $('#snav-txt');
+  if (!el) return;
+  if (n) n.textContent = '第 ' + (SRCH.i + 1) + '/' + SRCH.hits.length + ' 处';
+  /* 顺手把那一处前后一截原文摆在条上：词上高亮没画出来时，这一行也能让人确认找对了 */
+  if (tx) {
+    const it = currentItem, p = SRCH.hits[SRCH.i];
+    let s = '';
+    if (it && typeof p === 'number') {
+      s = String(it.text).slice(Math.max(0, p - 28), p + SRCH.len + 28).replace(/\s+/g, ' ').trim();
+      if (p - 28 > 0) s = '…' + s;
+      if (p + SRCH.len + 28 < String(it.text).length) s += '…';
+    }
+    tx.textContent = s;
+  }
+  el.hidden = false;
+  el.classList.add('on');   /* 直接上，不等 rAF（首帧被合并掉时定位条会看不见） */
+  clearTimeout(SRCH.timer);
+  SRCH.timer = setTimeout(snavHide, 7000);
+}
+function snavHide() {
+  const el = $('#snav');
+  if (!el) return;
+  clearTimeout(SRCH.timer);
+  el.classList.remove('on');
+  setTimeout(() => { if (!el.classList.contains('on')) el.hidden = true; }, 220);
+}
+function bindSnav() {
+  const el = $('#snav');
+  if (!el || el.dataset.bound) return;
+  el.dataset.bound = '1';
+  el.onclick = (e) => {
+    const b = e.target.closest('[data-snav]');
+    if (!b) return;
+    e.stopPropagation();          /* 别再冒泡到全局 [data-nav] 委托，那会把视图切去书架 */
+    const k = b.dataset.snav;
+    if (k === 'prev') searchJump(SRCH.i - 1);
+    else if (k === 'next') searchJump(SRCH.i + 1);
+    else if (k === 'back') searchBack();
+    else snavHide();
+  };
+  el.onmouseenter = () => clearTimeout(SRCH.timer);
+  el.onmouseleave = () => { clearTimeout(SRCH.timer); SRCH.timer = setTimeout(snavHide, 4000); };
+}
+/* 在 root 里按纯字符偏移取一段 Range（跨 span/划线也能取到） */
+function nodesRange(root, from, to) {
+  if (!root) return null;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let n, acc = 0, sn = null, so = 0, en = null, eo = 0;
+  while ((n = w.nextNode())) {
+    const L = n.nodeValue.length;
+    if (sn === null && from < acc + L) { sn = n; so = from - acc; }
+    if (sn !== null && to <= acc + L) { en = n; eo = to - acc; break; }
+    acc += L;
+  }
+  if (!sn) return null;
+  if (!en) { en = sn; eo = sn.nodeValue.length; }
+  so = Math.max(0, so); eo = Math.min(en.nodeValue.length, eo);
+  if (en === sn && eo <= so) return null;
+  const r = document.createRange();
+  try { r.setStart(sn, so); r.setEnd(en, eo); } catch (e) { return null; }
+  return r;
+}
+/* 命中词的荧光高亮：浏览器原生 Custom Highlight */
+function hlRange(r) {
+  window.__hitText = r.toString();
+  let ok = false;
+  try {
+    if (window.CSS && CSS.highlights && typeof Highlight === 'function') {
+      CSS.highlights.set('avr-srch', new Highlight(r));
+      clearTimeout(csTimer);
+      csTimer = setTimeout(() => { try { CSS.highlights.delete('avr-srch'); } catch (e) {} }, 6000);
+      ok = true;
+    }
+  } catch (e) {}
+  return ok;
+}function centerOnRange(r) {
+  const sc = $('#r-scroll');
+  if (!sc) return;
+  const rc = r.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+  if (!rc.height && !rc.width) return;
+  /* 只有词已经落在视口中间偏上那段（22%~72%）才不动，否则一律滚到 42% 处，
+     免得「词在屏幕最底下露出一条」，看着像没定位到 */
+  if (rc.top >= sr.top + sr.height * 0.22 && rc.bottom <= sr.top + sr.height * 0.72) return;
+  sc.scrollTop = Math.max(0, sc.scrollTop + rc.top - sr.top - sr.height * 0.42);
+  void sc.offsetHeight;               /* 立即结算布局，下面画高亮块时才拿得到新坐标 */
+  lastTop = sc.scrollTop;
+}
+/* it.text 的原始分段（与 splitParas 一一对应，但保留原始字符起点） */
+function rawParas(t) {
+  const s = String(t || '').replace(/\r\n/g, '\n');
+  const out = [];
+  const re = /\n\s*\n/g;
+  let last = 0, m;
+  const push = (a, b) => {
+    const raw = s.slice(a, b);
+    if (raw.replace(/\s+/g, ' ').trim()) out.push({ start: a, raw: raw });
+  };
+  while ((m = re.exec(s))) { push(last, m.index); last = m.index + m[0].length; }
+  push(last, s.length);
+  return out;
+}
+/* 单段压缩（跟 splitParas 同一套规则），同时留下「原始下标 → 压缩下标」的对照 */
+function compressWithMap(raw) {
+  const s = raw.replace(/\n/g, ' ');
+  const map = new Array(s.length);
+  let out = '', prevSp = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i], isSp = /\s/.test(ch);
+    if (isSp && prevSp) { map[i] = -1; continue; }
+    map[i] = out.length;
+    out += isSp ? ' ' : ch;
+    prevSp = isSp;
+  }
+  const lead = (out.match(/^\s*/) || [''])[0].length;
+  const tail = (out.match(/\s*$/) || [''])[0].length;
+  const end = Math.max(lead, out.length - tail);
+  for (let i = 0; i < map.length; i++) {
+    if (map[i] < 0) continue;
+    map[i] = (map[i] >= lead && map[i] < end) ? map[i] - lead : -1;
+  }
+  return { text: out.slice(lead, end), map: map };
+}
+/* 全书原始字符位置 → { 段落序号, 段内偏移（压缩后坐标系） } */
+function posToLocal(pos) {
+  const it = currentItem;
+  if (!it) return null;
+  const ps = rawParas(it.text);
+  if (!ps.length) return null;
+  let k = 0;
+  for (let i = 0; i < ps.length; i++) { if (pos >= ps[i].start) k = i; else break; }
+  const p = ps[k];
+  if (!p) return null;
+  const cm = compressWithMap(p.raw);
+  let from = -1;
+  for (let o = clamp(pos - p.start, 0, Math.max(0, p.raw.length - 1)); o >= 0; o--) {
+    if (cm.map[o] != null && cm.map[o] >= 0) { from = cm.map[o]; break; }
+  }
+  if (from < 0) from = 0;
+  return { idx: k, from: from };
+}
+/* 在当前可见的正文副本里找到那个词并高亮；找不到返回 false 由调用方退化为整段闪烁 */
+function locateHit(pos, len, tries) {
+  const mode = pageMode();
+  const loc = posToLocal(pos);
+  if (!loc) {
+    if (tries > 0) { setTimeout(() => locateHit(pos, len, tries - 1), 90); return true; }
+    flashAt(pos); return true;
+  }
+  let root = null, from = 0;
+  if (mode === 'cover') {
+    /* cover 的 p[data-off] 是「段内」偏移，同一段还会被切到多页，按 data-i + data-off 找 */
+    const ps = $$('#cv-stage p[data-i="' + loc.idx + '"]');
+    for (let i = ps.length - 1; i >= 0; i--) {
+      const o = +ps[i].dataset.off;
+      if (loc.from >= o) { root = ps[i]; from = loc.from - o; break; }
+    }
+  } else if (mode === 'scroll') {
+    const cands = $$('#reader-body .pblock[data-p="' + loc.idx + '"] p');
+    root = cands.find(el => el.getClientRects().length) || cands[cands.length - 1] || null;
+    from = loc.from;
+  } else {
+    const cands = $$('#pg-stage p[data-i="' + loc.idx + '"]');
+    root = cands.find(el => el.getClientRects().length) || cands[cands.length - 1] || null;
+    from = loc.from;
+  }
+  const r = root ? nodesRange(root, Math.max(0, from), Math.max(0, from) + Math.max(1, len)) : null;
+  if (!r || !r.toString().trim()) {
+    if (tries > 0) { setTimeout(() => locateHit(pos, len, tries - 1), 90); return true; }
+    flashAt(pos);                     /* 词实在取不到，退化成整段闪烁，不至于毫无反馈 */
+    return true;
+  }
+  if (mode === 'scroll') centerOnRange(r);
+  if (!hlRange(r)) return false;
+  return true;
 }
 function flashAt(pos) {
   const offs = paraOffsets();
@@ -2232,7 +2858,13 @@ function syncPageSource() {
   const src = $('#pg-src');
   if (!src) return;
   const blocks = $$('#reader-body > .pblock');
-  src.innerHTML = blocks.map(b => b.outerHTML).join('');
+  /* 分页测量只需要正文。带上 .psum / .psum-btn 会产生 id 与 data-sum 的重复副本，
+     段落大意的内容就会写进这份看不见的克隆里（表现为「点了是空白」）。*/
+  src.innerHTML = blocks.map(b => {
+    const c = b.cloneNode(true);
+    c.querySelectorAll('.psum, .psum-btn').forEach(x => x.remove());
+    return c.outerHTML;
+  }).join('');
 }
 function computePages() {
   const src = $('#pg-src');
@@ -2280,19 +2912,14 @@ function updatePageNum() {
     el.textContent = '第 ' + (CV.idx + 1) + ' / ' + Math.max(1, CV.pages.length) + ' 页';
     return;
   }
-  const total = Math.max(1, PG.pages.length);
-  let i = 0;
   if (pageMode() === 'scroll') {
-    const offs = paraOffsets();
-    const pos = (currentItem && currentItem.pos) || 0;
-    for (let p = 0; p < PG.pages.length; p++) {
-      const first = PG.pages[p].items[0];
-      if (first == null) continue;
-      if ((offs[first] || 0) <= pos + 0.5) i = p;
-    }
-  } else {
-    i = PG.idx;
+    /* 上下滚动没有“页”的概念，页码会变成毫无意义的 x/1605 */
+    el.hidden = true;
+    el.textContent = '';
+    return;
   }
+  const total = Math.max(1, PG.pages.length);
+  const i = PG.idx;
   el.hidden = false;
   el.textContent = (Math.min(i + 1, total)) + '/' + total;
 }
@@ -2327,6 +2954,9 @@ function layoutPages(keepPos) {
   } else if (mode === 'cover') {
     sc.classList.add('paged');
     body.classList.add('paged');
+    /* 从「上下滚动」切过来时容器还停在很深的 scrollTop，
+       #cv-stage 在滚动内容里，会被整块顶出视口 → 看起来就是一页空白 */
+    sc.scrollTop = 0;
     const stage = $('#pg-stage');
     if (stage) stage.innerHTML = '';
     PG.pages = [];
@@ -2383,6 +3013,57 @@ function syncPageNav() {
   const scroll = pageMode() === 'scroll';
   if (pv) pv.textContent = scroll ? '上一段' : '上一页';
   if (nx) nx.textContent = scroll ? '下一段' : '下一页';
+}
+/* ===== 词汇辅助：四档（关 / 重逢高亮 / 释义 / 都开）===== */
+function vocabMode() {
+  const st = S.settings;
+  const a = !!st.review, b = !!(st.inlineGloss || st.wise);
+  return a && b ? 'both' : a ? 'review' : b ? 'gloss' : 'off';
+}
+function applyVocabMode(m) {
+  const st = S.settings;
+  st.review = (m === 'review' || m === 'both');
+  const g = (m === 'gloss' || m === 'both');
+  st.inlineGloss = g;
+  st.wise = g;                       /* 两者在渲染上是同一条“词上方小字”，必须同开同关 */
+  save(); applySettings();
+  refreshReader(true);
+  updateVocabUI();
+  toast(m === 'off' ? '正文标注已关闭' : m === 'review' ? '已开启重逢高亮' : m === 'gloss' ? '已开启释义（难词 + AI）' : '已开启重逢高亮 + 释义');
+}
+function updateVocabUI() {
+  const m = vocabMode(), btn = $('#r-vocab');
+  if (btn) {
+    btn.classList.toggle('on', m !== 'off');
+    btn.dataset.dot = m !== 'off' ? '1' : '0';
+  }
+  $$('#vp-panel .vp-opt').forEach(b => {
+    const on = b.dataset.vm === m;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  const n = $('#vp-num');
+  if (n) { try { n.textContent = String(vocabStats().total || 0); } catch (e) { } }
+}
+function vpClose() {
+  const p = $('#vp-panel'), b = $('#r-vocab');
+  if (p) p.classList.remove('open');
+  if (b) b.setAttribute('aria-expanded', 'false');
+}
+function vpOpen() {
+  const p = $('#vp-panel'), b = $('#r-vocab');
+  if (!p || !b) return;
+  updateVocabUI();
+  p.style.transform = 'none';
+  p.classList.add('open');
+  b.setAttribute('aria-expanded', 'true');
+  /* 浮层锚在工具栏右下角，再用一次实测把超出屏幕的部分推回来 */
+  const cw = document.documentElement.clientWidth || window.innerWidth;
+  const rc = p.getBoundingClientRect();
+  let dx = 0;
+  if (rc.right > cw - 6) dx -= (rc.right - (cw - 6));
+  if (rc.left + dx < 6) dx = 6 - rc.left;
+  if (Math.abs(dx) > 0.5) p.style.transform = 'translateX(' + Math.round(dx) + 'px)';
 }
 /* ===== 覆盖翻页：按行数切页 + 左右点击 ===== */
 const CV = { pages: [], idx: 0, busy: false, tries: 0 };
@@ -2511,6 +3192,8 @@ function cvPageOfPos(pos) {
 function cvRender(idx, dir) {
   const st = cvStage();
   if (!st) return;
+  const sc = $('#r-scroll');
+  if (sc && sc.scrollTop) sc.scrollTop = 0;   /* 兜底：容器被滚动过就复位，避免整页被顶出视口 */
   idx = clamp(idx, 0, Math.max(0, CV.pages.length - 1));
   CV.idx = idx;
   const sheet = document.createElement('div');
@@ -2661,18 +3344,37 @@ function renderReader() {
   $('#view-reader').innerHTML =
     '<header class="r-bar" id="r-bar">' +
       '<div class="r-top">' +
-        '<button class="r-back" id="r-back">← 返回书架</button>' +
+        '<button class="r-back" id="r-back" aria-label="返回书架">←<span class="rb-tx">返回书架</span></button>' +
+        '<button class="r-mark" id="r-mark" aria-label="标注与笔记" title="标注与笔记">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1z"/></svg>' +
+          '<b id="r-mark-n" hidden></b>' +
+        '</button>' +
         '<div class="r-mid"><span class="r-t">' + esc(it.title) + '</span><i id="r-prog">' + pctNow + '%</i></div>' +
         '<div class="r-tools">' +
-          '<button class="chip" id="r-toc" aria-label="目录">☰<span class="c-tx">目录</span></button>' +
-          '<button class="chip" id="r-find" aria-label="搜索">🔍<span class="c-tx">搜索</span></button>' +
-          '<button class="chip ' + (S.settings.review ? 'on' : '') + '" id="r-review" aria-label="生词高亮">🔔<span class="c-tx">生词</span></button>' +
-          '<button class="chip ' + (S.settings.wise ? 'on' : '') + '" id="r-wise" aria-label="词义提示">💡<span class="c-tx">词义</span></button>' +
-          '<button class="chip ' + (S.settings.inlineGloss ? 'on' : '') + '" id="r-gloss" aria-label="行内释义">译<span class="c-tx">释义</span></button>' +
-          '<button class="chip" id="r-auto" aria-label="AI 释义">AI</button>' +
-          '<button class="chip" id="r-stat" aria-label="词汇进度">📊</button>' +
-          '<button class="chip" id="r-more" aria-label="更多">⋯</button>' +
-          '<button class="chip aa-btn" id="r-aa" aria-label="阅读设置">Aa</button>' +
+          '<button class="tb" id="r-toc" aria-label="目录与搜索" title="目录与搜索">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h11.5A1.5 1.5 0 0 1 19 5v15.5H6A2 2 0 0 1 4 18.5v-13A2 2 0 0 1 6 3.5z"/><path d="M8.5 3.5v17"/></svg>' +
+            '<span class="tb-tx">目录</span></button>' +
+          '<button class="tb" id="r-vocab" data-dot="0" aria-label="词汇辅助" aria-haspopup="true" aria-expanded="false" title="词汇辅助">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 18.5h5.2"/><path d="M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 0-3.6 11.2c.5.4.8 1 .9 1.6h5.4c.1-.6.4-1.2.9-1.6A6.2 6.2 0 0 0 12 3z"/></svg>' +
+            '<span class="tb-tx">词汇辅助</span></button>' +
+          '<button class="tb aa-btn" id="r-aa" aria-label="阅读设置" title="阅读设置">Aa</button>' +
+          '<div class="vp" id="vp-panel" role="menu" aria-label="词汇辅助">' +
+            '<button class="vp-act" id="vp-ai" role="menuitem">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>' +
+              '<span><b>AI 批量释义</b><i>给这篇的高频词批量生成释义</i></span>' +
+            '</button>' +
+            '<div class="vp-sep"></div>' +
+            '<div class="vp-lb">正文标注</div>' +
+            '<button class="vp-opt" data-vm="off" role="menuitemradio"><span class="vp-rd"></span>关，不加任何标注</button>' +
+            '<button class="vp-opt" data-vm="review" role="menuitemradio"><span class="vp-rd"></span>重逢高亮</button>' +
+            '<button class="vp-opt" data-vm="gloss" role="menuitemradio"><span class="vp-rd"></span>释义（难词 + AI）</button>' +
+            '<button class="vp-opt" data-vm="both" role="menuitemradio"><span class="vp-rd"></span>两个都开</button>' +
+            '<div class="vp-sep"></div>' +
+            '<button class="vp-stat" id="vp-stat">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19V10M12 19V5.5M18.5 19v-6"/></svg>' +
+              '已学 <b id="vp-num">0</b> 词<span class="vp-more">›</span>' +
+            '</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
     '</header>' +
@@ -2695,10 +3397,13 @@ function renderReader() {
 
   buildReaderBody();
   bindReader();
+  bindSnav();
   layoutPages(false);
   restorePos(it);
   syncPageNav();
+  updateVocabUI();
   aaSyncVals();
+  renderCounts();
 }
 function buildReaderBody() {
   const paras = splitParas(currentItem.text);
@@ -2798,6 +3503,8 @@ function scrollToPara(i) {
 function onReadScroll() {
   const sc = $('#r-scroll');
   if (!sc || view !== 'reader' || !document.body.classList.contains('r-on')) return;
+  const vpp = $('#vp-panel');
+  if (vpp && vpp.classList.contains('open')) vpClose();
   const top = sc.scrollTop;
   const bar = $('#r-bar');
   if (bar) {
@@ -2813,33 +3520,42 @@ function onReadScroll() {
 function bindReader() {
   $$('.bcard .cv img').forEach(img => { img.onerror = () => { img.remove(); }; });
   $('#r-back').onclick = () => { flushProgress(); go('home'); };
-  $('#r-gloss').onclick = () => {
-    S.settings.inlineGloss = !S.settings.inlineGloss;
-    save(); applySettings();
-    $('#r-gloss').classList.toggle('on', S.settings.inlineGloss);
-    refreshReader(true);
-    toast(S.settings.inlineGloss ? '行内释义已开启' : '行内释义已关闭');
+  const rmk = $('#r-mark');
+  if (rmk) rmk.onclick = (e) => {
+    e.stopPropagation();
+    const p = $('#mkpop');
+    if (p && !p.hidden) mkPopClose(); else openMarkList();
   };
-  $('#r-auto').onclick = autoGloss;
-  $('#r-review').onclick = () => {
-    S.settings.review = !S.settings.review;
-    save();
-    $('#r-review').classList.toggle('on', S.settings.review);
-    refreshReader(true);
-    toast(S.settings.review ? '重逢高亮已开启' : '重逢高亮已关闭');
+  /* 词汇辅助：一个按钮弹出浮层，四档单选 + AI 批量 + 统计入口 */
+  const vb = $('#r-vocab');
+  if (vb) vb.onclick = (e) => {
+    e.stopPropagation();
+    if ($('#vp-panel').classList.contains('open')) vpClose(); else vpOpen();
   };
-  $('#r-wise').onclick = () => {
-    S.settings.wise = !S.settings.wise;
-    save();
-    $('#r-wise').classList.toggle('on', S.settings.wise);
-    refreshReader(true);
-    toast(S.settings.wise ? '词义提示已开启' : '词义提示已关闭');
-  };
-  $('#r-stat').onclick = showStats;
+  $$('#vp-panel .vp-opt').forEach(b => b.onclick = () => {
+    applyVocabMode(b.dataset.vm);
+    vpClose();
+  });
+  const vpAi = $('#vp-ai');
+  if (vpAi) vpAi.onclick = () => { vpClose(); autoGloss(); };
+  const vpStat = $('#vp-stat');
+  if (vpStat) vpStat.onclick = () => { vpClose(); showStats(); };
   const rb = $('#reader-body');
   rb.addEventListener('click', (e) => {
     const c = e.target.closest('.psum-close');
     if (c) { toggleParaSummary(+c.dataset.sum, c.closest('.pblock')); return; }
+    const ai = e.target.closest('.psum-ai:not(.psum-aitr)');
+    if (ai) { psumLoadAI(+ai.dataset.sum, ai.closest('.pblock')); return; }
+    const at = e.target.closest('.psum-aitr');
+    if (at) { psumLoadAITr(+at.dataset.sum, at.closest('.pblock')); return; }
+    const ag = e.target.closest('.psum-again');
+    if (ag) {
+      const j = +ag.dataset.sum;
+      PSUM[j] = PSUM[j] || {};
+      PSUM[j].cn = ''; PSUM[j].src = ''; PSUM[j].err = '';
+      psumLoadTrans(j, ag.closest('.pblock'));
+      return;
+    }
     const b = e.target.closest('.psum-btn');
     if (b) toggleParaSummary(+b.dataset.sum, b.closest('.pblock'));
   });
@@ -2853,8 +3569,6 @@ function bindReader() {
   $('#r-aa').onclick = (e) => { e.stopPropagation(); aaOpen(); };
   const tocBtn = $('#r-toc');
   if (tocBtn) tocBtn.onclick = (e) => { e.stopPropagation(); tocOpen(false); };
-  const findBtn = $('#r-find');
-  if (findBtn) findBtn.onclick = (e) => { e.stopPropagation(); tocOpen(true); };
   const tocX = $('#toc-close'); if (tocX) tocX.onclick = tocClose;
   const tocMask = $('#toc-mask'); if (tocMask) tocMask.onclick = tocClose;
   const tocQ = $('#toc-q');
@@ -2903,9 +3617,19 @@ function bindReader() {
     save(); applySettings(); layoutPages(true); aaSyncVals(); syncPageNav();
     toast('已恢复默认设置');
   };
+  const aaBook = $('#aa-book');
+  if (aaBook) aaBook.onclick = () => { aaClose(); openItemMenu(); };
   $('#r-prev').onclick = () => { if (pageMode() === 'scroll') scrollToPara(currentBlock().idx - 1); else turnPage(-1); };
   $('#r-next').onclick = () => { if (pageMode() === 'scroll') scrollToPara(currentBlock().idx + 1); else turnPage(1); };
-  $('#r-more').onclick = (e) => { e.stopPropagation(); openItemMenu(); };
+  if (!window.__vpDoc) {
+    window.__vpDoc = 1;
+    document.addEventListener('click', (e) => {
+      const p = $('#vp-panel');
+      if (!p || !p.classList.contains('open')) return;
+      if (e.target.closest('#vp-panel,#r-vocab')) return;
+      vpClose();
+    }, true);
+  }
 
   const sc = $('#r-scroll');
   if (sc) {
@@ -2919,6 +3643,8 @@ function bindReader() {
     window.__aaEsc = 1;
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      const vpp = $('#vp-panel');
+      if (vpp && vpp.classList.contains('open')) { vpClose(); e.stopPropagation(); return; }
       const tp = $('#toc-panel');
       if (tp && tp.classList.contains('open')) { tocClose(); e.stopPropagation(); return; }
       const p = $('#aa-panel');
@@ -2986,8 +3712,9 @@ function renderPara(text, i, off) {
     .sort((a, b) => a.start - b.start);
   let out = '', cur = 0;
   for (const m of marks) {
-    const s0 = Math.max(0, m.start);
-    if (s0 < cur || s0 >= text.length) continue;
+    /* 旧数据里可能有重叠的划线：这里裁掉重叠部分照常显示，不再整条丢弃 */
+    const s0 = Math.max(0, m.start, cur);
+    if (s0 >= text.length) continue;
     const e0 = Math.min(m.end, text.length);
     if (e0 <= s0) continue;
     if (s0 > cur) out += wrapWords(text.slice(cur, s0));
@@ -3066,23 +3793,21 @@ function wordAtPoint(x, y) {
 document.addEventListener('click', (e) => {
   if (view !== 'reader' || !currentItem) return;
   if (Date.now() - (window.__wcLpAt || 0) < 800) return;
+  /* 正在拖选文字：交给选中工具栏，别把点击当成点词 */
+  if (String(window.getSelection() || '').trim()) return;
   const mk = e.target.closest('.mark');
   if (mk && mk.dataset.mid) {
     const m = S.marks.find(x => x.id === mk.dataset.mid);
-    if (m && m.note) { showNoteDrawer(m); return; }
+    if (m) { openMkCard(m, mk); return; }
   }
   const p = e.target.closest('#reader-body p[data-i]');
   if (!p) return;
-  if (String(window.getSelection() || '').trim()) return;
   const hit = wordAtPoint(e.clientX, e.clientY);
-  if (hit) {
-    const r = document.createRange();
-    r.selectNodeContents(p);
-    try { r.setEnd(hit.node, hit.start); } catch (err) { }
-    showWord(hit.word, sentenceAt(p.textContent, r.toString().length), rangeRectAt(e.clientX, e.clientY));
-    return;
-  }
-  if (S.settings.clickTranslate) translatePara(+p.dataset.i);
+  if (!hit) return;
+  const r = document.createRange();
+  r.selectNodeContents(p);
+  try { r.setEnd(hit.node, hit.start); } catch (err) { }
+  showWord(hit.word, sentenceAt(p.textContent, r.toString().length), rangeRectAt(e.clientX, e.clientY));
 });
 
 /* ---------- 7. 选中工具栏 ---------- */
@@ -3131,6 +3856,14 @@ function onSelectionUp() {
 }
 function showSelbar(rect) {
   const bar = $('#selbar');
+  const mg = curSelMark();
+  bar.dataset.mode = mg ? 'edit' : 'new';
+  $('#sb-tag').hidden = !mg;
+  $('#sb-unmark').hidden = !mg;
+  $('#sb-note').textContent = mg && mg.note ? '改笔记' : '笔记';
+  bar.querySelectorAll('.dot').forEach(d => {
+    d.classList.toggle('on', !!mg && d.dataset.color === (mg.color || 'y'));
+  });
   bar.classList.add('open');
   const w = bar.offsetWidth || 340, h = bar.offsetHeight || 38;
   let left = rect.left + rect.width / 2 - w / 2;
@@ -3141,7 +3874,11 @@ function showSelbar(rect) {
   bar.style.top = top + 'px';
 }
 function hideSelbar() { $('#selbar').classList.remove('open'); }
-document.addEventListener('mousedown', (e) => { if (!e.target.closest('#selbar')) hideSelbar(); });
+document.addEventListener('mousedown', (e) => {
+  if (!e.target.closest('#selbar')) hideSelbar();
+  if (!e.target.closest('#mkcard') && !e.target.closest('.mark')) closeMkCard();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMkCard(); });
 $('#selbar').addEventListener('mousedown', e => e.preventDefault());
 $('#selbar').addEventListener('click', (e) => {
   const dot = e.target.closest('.dot');
@@ -3150,32 +3887,200 @@ $('#selbar').addEventListener('click', (e) => {
   if (!btn || !pendingSel) return;
   const act = btn.dataset.act;
   const sel = pendingSel;
+  if (act === 'unmark') {
+    const m = curSelMark();
+    hideSelbar();
+    window.getSelection().removeAllRanges();
+    if (m) deleteMark(m);
+    return;
+  }
+  const mg = curSelMark();
   hideSelbar();
   if (act === 'word') showWord(sel.text, sel.sentence);
+  else if (act === 'trans') showTrans(sel.text, sel.sentence);
   else if (act === 'analyze') showAnalysis(sel.sentence || sel.text);
-  else if (act === 'longsent') showAnalysis(sel.sentence || sel.text, 'long');
   else if (act === 'speak') speak(sel.text);
   else if (act === 'speakfrom') speakFrom(sel);
-  else if (act === 'note') openNoteEditor(sel);
+  else if (act === 'note') openNoteEditor(sel, mg);
 });
+
+/* ---------- 7.1 划线的编辑：改色 / 改范围 / 删除 ---------- */
+function marksAt(pIndex) {
+  if (!currentItem) return [];
+  return S.marks.filter(m => m.itemId === currentItem.id && m.pIndex === pIndex);
+}
+/* 与选区有交集的所有划线，最长的排最前（作为“主划线”） */
+function overlapMarks(pIndex, start, end) {
+  return marksAt(pIndex)
+    .filter(m => m.start < end && start < m.end)
+    .sort((a, b) => (b.end - b.start) - (a.end - a.start));
+}
+function curSelMark() {
+  if (!pendingSel) return null;
+  return overlapMarks(pendingSel.pIndex, pendingSel.start, pendingSel.end)[0] || null;
+}
 function addMark(color) {
   if (!pendingSel || !currentItem) return;
   const s = pendingSel;
-  const dup = S.marks.find(m => m.itemId === currentItem.id && m.pIndex === s.pIndex && m.start === s.start && m.end === s.end);
-  if (dup) { dup.color = color; save(); refreshReader(true); toast('已改色'); return; }
-  S.marks.push({ id: uid(), itemId: currentItem.id, pIndex: s.pIndex, start: s.start, end: s.end, text: s.text, color: color, note: '', createdAt: Date.now() });
-  save(); refreshReader(true);
+  const hit = overlapMarks(s.pIndex, s.start, s.end);
+  hideSelbar();
   window.getSelection().removeAllRanges();
-  toast('已划线');
+
+  /* 落在已有划线上：改色 + 把范围改成这次选中的并集，绝不并存两条 */
+  if (hit.length) {
+    const keep = hit[0];
+    const notes = hit.map(m => (m.note || '').trim()).filter(Boolean);
+    const note = notes.filter((v, i) => notes.indexOf(v) === i).join('\n');
+    const prev = { color: keep.color, start: keep.start, end: keep.end, note: keep.note, text: keep.text };
+    const st = Math.min(s.start, ...hit.map(m => m.start));
+    const en = Math.max(s.end, ...hit.map(m => m.end));
+    const ids = hit.map(m => m.id);
+    keep.start = st; keep.end = en;
+    keep.text = (getParas()[s.pIndex] || keep.text || '').slice(st, en);
+    keep.color = color; keep.note = note; keep.updatedAt = Date.now();
+    S.marks = S.marks.filter(m => m.id === keep.id || !ids.includes(m.id));
+    save(); refreshReader(true);
+    toast('已改色', '撤销', () => {
+      keep.color = prev.color; keep.start = prev.start; keep.end = prev.end;
+      keep.note = prev.note; keep.text = prev.text;
+      save(); refreshReader(true); toast('已还原');
+    });
+    return;
+  }
+
+  const m = { id: uid(), itemId: currentItem.id, pIndex: s.pIndex, start: s.start, end: s.end, text: s.text, color: color, note: '', createdAt: Date.now() };
+  S.marks.push(m);
+  save(); refreshReader(true);
+  toast('已划线', '撤销', () => {
+    S.marks = S.marks.filter(x => x.id !== m.id);
+    save(); renderCounts(); refreshReader(true); toast('已撤销');
+  });
+}
+function deleteMark(m) {
+  if (!m) return;
+  const bak = JSON.parse(JSON.stringify(m));
+  S.marks = S.marks.filter(x => x.id !== m.id);
+  save(); renderCounts(); refreshReader(true); closeMkCard(); hideSelbar();
+  toast('已删除划线', '撤销', () => {
+    if (S.marks.some(x => x.id === bak.id)) return;
+    S.marks.push(bak); save(); renderCounts(); refreshReader(true); toast('已恢复');
+  });
+}
+
+/* 导入旧备份时把重叠的划线并成一条，避免出现看不见也删不掉的幽灵划线 */
+function normalizeMarks() {
+  if (!Array.isArray(S.marks)) { S.marks = []; return 0; }
+  const arr = S.marks.slice().sort((a, b) => {
+    const ka = a.itemId + '|' + a.pIndex, kb = b.itemId + '|' + b.pIndex;
+    return ka === kb ? a.start - b.start : (ka < kb ? -1 : 1);
+  });
+  const out = [];
+  const lastOf = {};
+  let merged = 0;
+  for (const m of arr) {
+    if (!m || typeof m.start !== 'number' || typeof m.end !== 'number') continue;
+    const k = m.itemId + '|' + m.pIndex;
+    const last = lastOf[k];
+    if (last && m.start < last.end) {
+      last.end = Math.max(last.end, m.end);
+      if (!last.note && m.note) last.note = m.note;
+      merged++;
+      continue;
+    }
+    lastOf[k] = m; out.push(m);
+  }
+  S.marks = out;
+  return merged;
+}
+
+/* 点划线 → 就地小卡片：笔记预览 / 改色 / 查词 / 删除 */
+function openMkCard(m, el) {
+  const c = $('#mkcard');
+  const cur = m.color || 'y';
+  const t = (m.text || '').trim();
+  const noteTxt = (m.note || '').trim();
+  const canWord = /^[A-Za-z][A-Za-z'’\- ]{0,28}$/.test(t) && t.split(/\s+/).length <= 3;
+  c.innerHTML =
+    '<div class="mk-q">' + esc(t.length > 96 ? t.slice(0, 96) + '…' : t) + '</div>' +
+    (noteTxt
+      ? '<div class="mk-note">' + esc(noteTxt.length > 150 ? noteTxt.slice(0, 150) + '…' : noteTxt) + '</div>'
+      : '') +
+    '<div class="mk-row"><span class="mk-lb">颜色</span>' +
+      ['y', 'g', 'b', 'p'].map(k => '<i class="mk-dot ' + k + (k === cur ? ' on' : '') + '" data-c="' + k + '"></i>').join('') +
+    '</div>' +
+    '<div class="mk-btns">' +
+      (noteTxt ? '<button data-mk="read" type="button" class="primary-s">看笔记</button>' : '') +
+      '<button data-mk="note" type="button">' + (noteTxt ? '改' : '加笔记') + '</button>' +
+      (canWord ? '<button data-mk="word" type="button">查词</button>' : '') +
+      '<button data-mk="del" type="button" class="danger">删除</button>' +
+    '</div>';
+  c.classList.add('open');
+  const r = el.getBoundingClientRect();
+  const w = c.offsetWidth || 236, h = c.offsetHeight || 110;
+  const left = clamp(r.left, 10, window.innerWidth - w - 10);
+  let top = r.bottom + 8;
+  if (top + h > window.innerHeight - 10) top = Math.max(56, r.top - h - 8);
+  c.style.left = left + 'px';
+  c.style.top = top + 'px';
+
+  c.querySelectorAll('.mk-dot').forEach(d => {
+    d.onclick = (ev) => {
+      ev.stopPropagation();
+      const col = d.dataset.c;
+      if (col === cur) { closeMkCard(); return; }
+      const prev = m.color;
+      m.color = col; m.updatedAt = Date.now();
+      save(); refreshReader(true); closeMkCard();
+      toast('已改色', '撤销', () => {
+        m.color = prev; save(); refreshReader(true); toast('已还原');
+      });
+    };
+  });
+  const nb = c.querySelector('[data-mk="note"]');
+  if (nb) nb.onclick = (ev) => { ev.stopPropagation(); closeMkCard(); editMarkNote(m); };
+  const rb = c.querySelector('[data-mk="read"]');
+  if (rb) rb.onclick = (ev) => { ev.stopPropagation(); closeMkCard(); showNoteDrawer(m); };
+  const wb = c.querySelector('[data-mk="word"]');
+  if (wb) wb.onclick = (ev) => { ev.stopPropagation(); closeMkCard(); showWord(t); };
+  const db = c.querySelector('[data-mk="del"]');
+  if (db) db.onclick = (ev) => { ev.stopPropagation(); deleteMark(m); };
+}
+function closeMkCard() {
+  const c = $('#mkcard');
+  if (c) c.classList.remove('open');
+}
+/* 划线在屏幕上真正可见的那一份：滚动模式在 .pblock，分页/覆盖模式是各引擎重排的副本 */
+function visibleMarkEl(mid) {
+  const els = document.querySelectorAll('#reader-body .mark[data-mid="' + mid + '"]');
+  for (const e of els) { if (e.getClientRects().length && e.offsetParent !== null) return e; }
+  return null;
+}
+/* 落页后再把那条划线点亮，引擎重排是异步的，所以带重试 */
+function flashMark(mid, tries) {
+  const el = visibleMarkEl(mid);
+  if (!el) {
+    if ((tries || 0) < 20) setTimeout(() => flashMark(mid, (tries || 0) + 1), 80);
+    return;
+  }
+  el.scrollIntoView({ block: 'center' });
+  el.classList.add('mark-flash');
+  setTimeout(() => el.classList.remove('mark-flash'), 1500);
 }
 
 /* ---------- 8. 抽屉 ---------- */
 function openDrawer(title, html) {
+  /* 一屏只留一个浮层：抽屉打开时收起查词卡，避免两个浮层打架 */
+  if (typeof wcClose === 'function') { try { wcClose(); } catch (e) { } }
+  /* 换掉精读抽屉时让在途的请求作废，别把旧内容画进新抽屉 */
+  if (html.indexOf('id="anabody"') < 0) { try { anaState.seq++; } catch (e) { } }
   $('#drawer-title').textContent = title;
   $('#drawer-body').innerHTML = html;
   $('#drawer').hidden = false;
 }
-function closeDrawer() { $('#drawer').hidden = true; }
+function closeDrawer() {
+  $('#drawer').hidden = true;
+  try { anaState.seq++; } catch (e) { }
+}
 $('#drawer-close').onclick = closeDrawer;
 
 /* AI 调用 + 手动兜底 */
@@ -3194,28 +4099,39 @@ const AI = {
       headers['X-Title'] = 'AvenRead';
     }
     bumpAiCalls();
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: headers,
-      body: JSON.stringify({
-        model: a.model, temperature: 0.3,
-        messages: [
-          { role: 'system', content: '你是专业的英语精读老师，回答简洁、准确、只给要求的内容。' },
-          { role: 'user', content: prompt }
-        ]
-      })
-    });
-    if (!res.ok) {
-      const t = await res.text().catch(() => '');
-      if (res.status === 429) throw new Error('额度或频率到顶（免费模型约 50 次/天、20 次/分），等一会儿再试');
-      if (res.status === 401) throw new Error('Key 无效或没填对（401）');
-      if (res.status === 402) throw new Error('账户余额不足（402）');
-      throw new Error('接口返回 ' + res.status + ' ' + t.slice(0, 120));
+    /* 45 秒硬超时：没有它，网络一卡就一直停在「AI 思考中…」，卡片永远空白 */
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () { ctrl.abort(); }, 45000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: headers,
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          model: a.model, temperature: 0.3,
+          messages: [
+            { role: 'system', content: '你是专业的英语精读老师，回答简洁、准确、只给要求的内容。' },
+            { role: 'user', content: prompt }
+          ]
+        })
+      });
+      if (!res.ok) {
+        const t = await res.text().catch(() => '');
+        if (res.status === 429) throw new Error('额度或频率到顶（免费模型约 50 次/天、20 次/分），等一会儿再试');
+        if (res.status === 401) throw new Error('Key 无效或没填对（401）');
+        if (res.status === 402) throw new Error('账户余额不足（402）');
+        throw new Error('接口返回 ' + res.status + ' ' + t.slice(0, 120));
+      }
+      const data = await res.json();
+      const c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!c) throw new Error('接口没有返回内容');
+      return String(c).trim();
+    } catch (err) {
+      if (err && err.name === 'AbortError') throw new Error('AI 超时（45 秒没响应），换个网络或换模型再试');
+      throw err;
+    } finally {
+      clearTimeout(timer);
     }
-    const data = await res.json();
-    const c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    if (!c) throw new Error('接口没有返回内容');
-    return String(c).trim();
   }
 };
 /* ---------- 7.5 在线翻译引擎（用户自带 Key，只存本机） ---------- */
@@ -3243,6 +4159,7 @@ function trCfg() {
     engine: t.engine || 'off',
     priority: t.priority || 'engine',
     relay: t.relay || '',
+    allowSend: t.allowSend !== false,
     baidu: Object.assign({ id: '', key: '' }, t.baidu),
     youdao: Object.assign({ key: '', secret: '' }, t.youdao),
     deepl: Object.assign({ key: '', plan: 'free' }, t.deepl),
@@ -3448,7 +4365,8 @@ async function trTranslate(text) {
   const t = String(text || '').trim();
   if (!t) throw new Error('没有内容');
   const ck = 'tr:' + c.engine + ':' + t.toLowerCase();
-  if (CACHE[ck]) return { cn: CACHE[ck], src: trName() + '（缓存）' };
+  const hit = cacheGet(ck);
+  if (hit) return { cn: hit, src: trName() + '（缓存）' };
   let out;
   try {
     if (c.engine === 'baidu') out = await trBaidu(t);
@@ -3463,6 +4381,118 @@ async function trTranslate(text) {
   if (out && out.cn) cacheSet(ck, out.cn);
   return out;
 }
+
+/* ---------- 7.6 句子 / 整段的免费译文（不消耗 AI 额度） ----------
+   优先级：本地缓存 → 用户配置的翻译引擎 → MyMemory 免费机翻
+   关闭「允许发送正文」时只读缓存，不向任何外部服务发送原文。 */
+function allowSendOut() { return trCfg().allowSend !== false; }
+function splitForTr(text, max) {
+  const sents = String(text).match(/[^.!?。！？\n]+[.!?。！？]*["'”’)]*\s*/g) || [String(text)];
+  const out = [];
+  let cur = '';
+  sents.forEach(function (s) {
+    if ((cur + s).length > max && cur) { out.push(cur.trim()); cur = ''; }
+    if (s.length > max) {
+      for (let i = 0; i < s.length; i += max) {
+        const piece = s.slice(i, i + max).trim();
+        if (piece) out.push(piece);
+      }
+    } else cur += s;
+  });
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
+async function trMyMemory(text) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 9000);
+  try {
+    const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en%7Czh-CN', { signal: ctrl.signal });
+    if (!r.ok) throw new Error('MyMemory ' + r.status);
+    const j = await r.json();
+    const t = j && j.responseData && j.responseData.translatedText;
+    if (!t) throw new Error('MyMemory 没有返回译文');
+    if (/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE|NO QUERY/i.test(t)) throw new Error('MyMemory 提示额度或长度受限');
+    return String(t).trim();
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('MyMemory 9 秒没响应');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function trSentence(text) {
+  const raw = String(text || '').trim();
+  if (!raw) throw new Error('没有内容');
+  const ck = 'sen:' + raw;
+  const hit = cacheGet(ck);
+  if (hit) return { cn: hit, src: '本地缓存' };
+  if (!allowSendOut()) throw new Error('已关闭「允许发送正文」，这句没有缓存，无法翻译');
+  /* 1) 配了自己 Key 的引擎，先走它（质量更好）。
+        有道「词典」接口只适合词和短语，整句/整段跳过它。 */
+  const eng = trCfg().engine;
+  const dictOnly = eng === 'ydict' && raw.length > 60;
+  if (trReady() && !dictOnly) {
+    try {
+      const r = await trTranslate(raw);
+      cacheSet(ck, r.cn);
+      return { cn: r.cn, src: r.src };
+    } catch (e) { /* 引擎失败（多半是没填中转地址被跨域拦），落到免费机翻 */ }
+  }
+  /* 2) MyMemory 免费机翻，长文本按句切分串行请求 */
+  const all = splitForTr(raw, 440);
+  const parts = all.slice(0, 6);
+  const outs = [];
+  for (let i = 0; i < parts.length; i++) outs.push(await trMyMemory(parts[i]));
+  const cn = outs.join(' ');
+  cacheSet(ck, cn);
+  const cut = all.length > parts.length;
+  return { cn: cn, src: 'MyMemory 免费机翻' + (parts.length > 1 ? ' · 分 ' + parts.length + ' 段' : '') + (cut ? '（只译了前 6 段）' : '') };
+}
+/* 抽屉里的译文：选中工具栏「译」走这里 */
+function showTrans(text, srcText) {
+  const full = String(srcText || text || '').trim();
+  if (!full) return;
+  const note = allowSendOut()
+    ? '免费机翻 · 不消耗 AI 额度；原文会发送给 MyMemory（或在设置里选的引擎）'
+    : '已关闭「允许发送正文」，这里只读本地缓存';
+  openDrawer('译文', '<div class="ana-src">' + esc(full.slice(0, 240)) + (full.length > 240 ? '…' : '') + '</div>' +
+    '<p class="tr-note">' + esc(note) + '</p>' +
+    '<div id="tr-out"><div class="tr-cn pending">正在翻译…</div></div>');
+  const box = $('#tr-out');
+  let done = false;
+  function fill(cn, src, err) {
+    if (!box || !document.body.contains(box)) return;
+    if (err) {
+      box.innerHTML = '<div class="tr-cn pending">没取到译文：' + esc(err) + '</div>' +
+        '<div class="tr-row"><button class="btn sm" id="tr-again">重试</button>' +
+        '<span class="muted">也可以在设置里填翻译引擎的 Key，或填中转地址</span></div>';
+      const again = $('#tr-again');
+      if (again) again.onclick = function () { box.innerHTML = '<div class="tr-cn pending">正在翻译…</div>'; run(); };
+      return;
+    }
+    box.innerHTML = '<div class="tr-cn">' + esc(cn) + '</div>' +
+      '<div class="tr-row"><button class="btn sm" id="tr-copy">复制译文</button>' +
+      '<button class="btn sm ghost" id="tr-speak">朗读原句</button>' +
+      '<button class="btn sm ghost" id="tr-again">重新翻译</button>' +
+      '<span class="muted">' + esc(src || '') + '</span></div>';
+    const cp = $('#tr-copy');
+    if (cp) cp.onclick = function () {
+      try { navigator.clipboard.writeText(cn); toast('已复制'); } catch (e) { toast('复制失败，手动选中吧'); }
+    };
+    const sp = $('#tr-speak');
+    if (sp) sp.onclick = function () { speak(full); };
+    const ag = $('#tr-again');
+    if (ag) ag.onclick = function () { box.innerHTML = '<div class="tr-cn pending">正在翻译…</div>'; run(); };
+  }
+  function run() {
+    if (done) cacheDrop('sen:' + full);
+    done = true;
+    trSentence(full).then(function (r) { fill(r.cn, r.src, ''); })
+      .catch(function (err) { fill('', '', (err && err.message) || String(err)); });
+  }
+  run();
+}
+
 function trFillCN(key, word) {
   WC.cnPending = true;
   WC.src = trName() + ' 翻译中…';
@@ -3509,15 +4539,37 @@ function renderManual(container, prompt, onText, err) {
 /* 解析缓存：同一句只花一次额度 */
 let CACHE = {};
 try { CACHE = JSON.parse(localStorage.getItem('avenread.cache') || '{}') || {}; } catch (e) { CACHE = {}; }
-function cacheSet(k, v) {
-  CACHE[k] = v;
+const CACHE_MAX = 600;
+function cacheSave() {
+  try { localStorage.setItem('avenread.cache', JSON.stringify(CACHE)); return true; }
+  catch (e) {
+    /* 写不进去（超出 localStorage 配额）就砍掉一半最旧的再试一次 */
+    const ks = Object.keys(CACHE);
+    for (let i = 0; i < Math.floor(ks.length / 2); i++) delete CACHE[ks[i]];
+    try { localStorage.setItem('avenread.cache', JSON.stringify(CACHE)); } catch (e2) { }
+    return false;
+  }
+}
+function cachePrune(max) {
   const ks = Object.keys(CACHE);
-  if (ks.length > 240) delete CACHE[ks[0]];
-  try { localStorage.setItem('avenread.cache', JSON.stringify(CACHE)); } catch (e) { }
+  for (let i = 0; i < ks.length - max; i++) delete CACHE[ks[i]];
+}
+function cacheGet(k) {
+  if (!(k in CACHE)) return null;
+  /* 命中就把这条挪到末尾，淘汰时先丢最久没用的 */
+  const v = CACHE[k];
+  delete CACHE[k]; CACHE[k] = v;
+  return v;
+}
+function cacheSet(k, v) {
+  if (k in CACHE) delete CACHE[k];
+  CACHE[k] = v;
+  cachePrune(CACHE_MAX);
+  cacheSave();
 }
 function cacheDrop(k) {
   delete CACHE[k];
-  try { localStorage.setItem('avenread.cache', JSON.stringify(CACHE)); } catch (e) { }
+  cacheSave();
 }
 
 /* ---------- 9. 查词 ---------- */
@@ -3601,12 +4653,15 @@ function rememberDict(key, display, d, sentence) {
   return v;
 }
 /* 查词卡片（SentiaRead 风格）：圆角卡片 / 英美音切换 / 词频标签 / 词典释义 / 语境解释 */
-const WC = { key: '', word: '', sentence: '', dict: null, anchor: null, accent: 'us', cn: '', ctx: '', cnPending: false, dictErr: false, src: '', note: '' };
+const WC = { key: '', word: '', sentence: '', dict: null, anchor: null, accent: 'us', cn: '', ctx: '', cnPending: false, dictErr: false, src: '', note: '', sentCN: '', sentSrc: '', sentPending: false, sentErr: '', sentTok: '' };
 
 function wcSheetMode() { return window.innerWidth < 768; }
 function wcOpen(rect) {
   const el = $('#wcard');
   if (!el) return;
+  /* 一屏只留一个浮层：查词卡打开时收起抽屉 */
+  const dr = $('#drawer');
+  if (dr && !dr.hidden) { try { closeDrawer(); } catch (e) { } }
   WC.anchor = rect || null;
   el.hidden = false;
   el.classList.add('open');
@@ -3716,9 +4771,13 @@ function wcRender() {
   } else {
     dictHTML = '<div class="ai-loading">' + (WC.dictErr ? '词典里没查到这个词，已改用 AI 语境解释。' : '正在查词典…') + '</div>';
   }
-  const ctxHTML = WC.ctx
-    ? '<div class="t">' + esc(WC.ctx) + '</div>'
-    : '<div class="t off">' + esc(WC.note || (AI.ready() ? 'AI 正在结合这句话理解它…' : '配置 AI 接口后，这里会显示它在这句话里的具体含义。')) + '</div>';
+  /* 象义：按次手动，不点不调 AI。链是词级的（lex:），本句落点是句级的（ctx:） */
+  const lexHTML = WC.lexPend
+    ? '<div class="wc-lex"><span class="wc-lex-lb">象义</span>正在拆这个词…</div>'
+    : (WC.lex
+      ? '<div class="wc-lex"><span class="wc-lex-lb">象义</span>' + esc(WC.lex) +
+        (WC.ctx ? '<span class="wc-lex-ctx">本句：' + esc(WC.ctx) + '</span>' : '') + '</div>'
+      : (WC.ctx ? '<div class="wc-lex"><span class="wc-lex-lb">本句</span>' + esc(WC.ctx) + '</div>' : ''));
   body.innerHTML =
     '<h2 class="wc-word">' + esc(WC.word) + '</h2>' +
     '<div class="wc-meta">' +
@@ -3730,9 +4789,28 @@ function wcRender() {
       '<button class="wc-say" id="wc-say" title="朗读">🔊</button>' +
     '</div>' +
     '<div class="wc-tags">' + wcTagHTML(WC.key) + '</div>' +
-    '<div class="wc-sec wc-dict"><div class="wc-lb">词典释义</div>' + cnHTML + dictHTML + '</div>' +
-    '<div class="wc-ctx"><div class="wc-lb">在此语境中</div>' + ctxHTML +
-      (WC.sentence ? '<div class="q">' + esc(WC.sentence) + '</div>' : '') + '</div>';
+    '<div class="wc-sent' + (WC.sentOpen ? ' open' : '') + '">' +
+      '<button class="wc-sent-tog" id="wc-sent-tog" type="button">' +
+        '本句译文<span class="wc-src">' + (WC.sentOpen ? esc(WC.sentSrc || '免费机翻 · 不耗 AI') : '') + '</span>' +
+        '<span class="wc-caret">▾</span>' +
+      '</button>' +
+      (WC.sentOpen
+        ? (WC.sentence
+          ? (WC.sentCN
+            ? '<div class="q">' + esc(WC.sentence) + '</div><div class="cn">' + esc(WC.sentCN) + '</div>'
+            : WC.sentPending
+              ? '<div class="q">' + esc(WC.sentence) + '</div><div class="cn pending">这句的中文译文生成中…</div>'
+              : '<div class="cn pending">' + esc(WC.sentErr ? '没取到译文：' + WC.sentErr : '暂无译文') +
+                '<button class="wc-retry" id="wc-tr-retry">重试</button></div>')
+          : '<div class="cn pending">没有上下文句子</div>')
+        : '') +
+    '</div>' +
+    '<div class="wc-sec wc-dict">' +
+      '<div class="wc-lb wc-lb-row"><span>词典释义</span>' +
+        '<button class="wc-lex-btn" id="wc-lex-btn" type="button" title="按次消耗 1 次 AI 额度">' +
+          (WC.lex ? '↻ 象义' : '✦ 象义') + '</button>' +
+      '</div>' +
+      lexHTML + cnHTML + dictHTML + '</div>';
 
   const addBtn = $('#wc-add');
   if (addBtn) {
@@ -3752,6 +4830,16 @@ function wcRender() {
   });
   const sy = $('#wc-say');
   if (sy) sy.onclick = wcSayNow;
+  const tog = $('#wc-sent-tog');
+  if (tog) tog.onclick = function () {
+    WC.sentOpen = !WC.sentOpen;
+    wcRender();
+    if (WC.sentOpen && !WC.sentCN && !WC.sentPending) loadSentCN(false);
+  };
+  const lx = $('#wc-lex-btn');
+  if (lx) lx.onclick = function (e) { e.stopPropagation(); wcLexLoad(); };
+  const rt = $('#wc-tr-retry');
+  if (rt) rt.onclick = function () { loadSentCN(true); };
   wcPlace();
 }
 function wcAddToVocab() {
@@ -3773,6 +4861,32 @@ function wcAddToVocab() {
   toast('已加入生词本');
   wcRender();
 }
+function loadSentCN(force) {
+  const s = (WC.sentence || '').trim();
+  WC.sentErr = '';
+  WC.sentSrc = '';
+  WC.sentCN = '';
+  if (!s) { WC.sentPending = false; wcRender(); return; }
+  const ck = 'sen:' + s;
+  const hit = force ? null : cacheGet(ck);
+  if (hit) { WC.sentCN = hit; WC.sentSrc = '本地缓存'; WC.sentPending = false; wcRender(); return; }
+  WC.sentPending = true;
+  const token = WC.key + '|' + s.slice(0, 24) + '|' + Date.now();
+  WC.sentTok = token;
+  wcRender();
+  trSentence(s).then(function (r) {
+    if (WC.sentTok !== token) return;
+    WC.sentCN = r.cn;
+    WC.sentSrc = r.src;
+    WC.sentPending = false;
+    wcRender();
+  }).catch(function (err) {
+    if (WC.sentTok !== token) return;
+    WC.sentPending = false;
+    WC.sentErr = (err && err.message) || String(err);
+    wcRender();
+  });
+}
 function showWord(word, sentence, rect) {
   const w = String(word || '').trim();
   if (!w) return;
@@ -3784,11 +4898,19 @@ function showWord(word, sentence, rect) {
   WC.dict = (v && v.dict) || null;
   WC.cn = '';
   WC.ctx = '';
+  WC.lex = '';
+  WC.lexPend = false;
   WC.trPh = '';
   WC.cnPending = false;
   WC.dictErr = false;
   WC.note = '';
   WC.src = '';
+  WC.sentCN = '';
+  WC.sentSrc = '';
+  WC.sentPending = false;
+  WC.sentErr = '';
+  WC.sentTok = '';
+  WC.sentOpen = false;
   try { WC.accent = localStorage.getItem('avenread.accent') || 'us'; } catch (e) { WC.accent = 'us'; }
   wcOpen(rect);
   wcRender();
@@ -3812,72 +4934,97 @@ function showWord(word, sentence, rect) {
     wcRender();
   });
 }
-function ctxPrompt(word, sentence) {
-  return '你在给一位中文母语的英语学习者做「语境释义」。只输出下面两行，不要开场白、不要编号、不要额外解释。\n\n' +
+/* 查词只做免费的：中文词义走引擎/机翻，象义等用户点「✦ 象义」再调 AI */
+function loadContext(key, word, sentence) {
+  const lexHit = cacheGet('lex:' + key);
+  if (lexHit) WC.lex = lexHit;
+  const ck = 'ctx:' + key + ':' + strHash(sentence);
+  const hit = cacheGet(ck);
+  if (hit) {
+    if (hit.ctx) WC.ctx = hit.ctx;
+    if (!WC.cn && hit.cn) WC.cn = hit.cn;
+    WC.cnPending = false;
+  }
+  wcRender();
+  if (!WC.cn) {
+    if (trReady()) trFillCN(key, word);
+    else wcMachineCN(key, word);
+  }
+}
+/* 象义：一条链说明「这个词的意思是怎么长出来的」，外加本句落点 */
+function lexPrompt(word, sentence) {
+  return '你在给一位中文母语的英语学习者讲「这个词的意思是怎么长出来的」。严格只输出下面两行，不要开场白、不要编号：\n\n' +
+    '链：<核心画面 → 引申 → 引申，每段 2-6 个汉字，用「→」连接，最多 4 段>\n' +
+    '本句：<20-40 字，这个词在这句话里具体指什么>\n\n' +
     '单词：' + word + '\n' +
     '句子：' + (sentence || '（没有上下文，按最常用的意思）') + '\n\n' +
-    '中文：<按词性给 1-2 个最常见的中文意思，格式如「v. 放弃；抛弃」，不要英文，最多两行>\n' +
-    '语境：<40 字以内，说明它在这句话里具体指什么>';
+    '硬性要求：只讲可观察的语义联系；绝对不能编造词源、拉丁语或古英语来历；拿不准就只写核心画面。';
 }
-function parseCtx(t) {
-  const cn = (t.match(/中文[：:]\s*([\s\S]*?)(?=\n\s*语境[：:]|$)/) || [])[1] || '';
-  const ctx = (t.match(/语境[：:]\s*([\s\S]*)$/) || [])[1] || '';
+function parseLex(t) {
+  const chain = (t.match(/(?:链|象义)[：:]\s*([\s\S]*?)(?=\n\s*本句[：:]|$)/) || [])[1] || '';
+  const ctx = (t.match(/本句[：:]\s*([\s\S]*)$/) || [])[1] || '';
   return {
-    cn: cn.trim().replace(/\s*\n+\s*/g, ' · ').replace(/[ \t]{2,}/g, ' '),
-    ctx: ctx.trim().replace(/\s*\n+\s*/g, ' ')
+    chain: chain.trim().replace(/\s*\n+\s*/g, ' ').replace(/\s*→\s*/g, ' → ').slice(0, 80),
+    ctx: ctx.trim().replace(/\s*\n+\s*/g, ' ').slice(0, 120)
   };
+}
+function wcLexLoad() {
+  const key = WC.key, word = WC.word, sentence = WC.sentence;
+  if (!word) return;
+  if (!AI.ready()) { toast('先在设置里填 AI 接口，才能拆象义'); return; }
+  const lexKey = 'lex:' + key;
+  const ctxKey = 'ctx:' + key + ':' + strHash(sentence);
+  const lexHit = cacheGet(lexKey);
+  const ctxHit = cacheGet(ctxKey);
+  WC.lex = lexHit || WC.lex || '';
+  WC.ctx = (ctxHit && ctxHit.ctx) || WC.ctx || '';
+  if (WC.lex && WC.ctx) { wcRender(); return; }      /* 都在缓存里：只显示，不花钱 */
+  WC.lexPend = true;
+  wcRender();
+  const prompt = WC.lex
+    ? '单词：' + word + '\n句子：' + (sentence || '') + '\n\n只输出一行，20 字内：这个词在这句话里指什么。不要解释、不要复述原文。'
+    : lexPrompt(word, sentence);
+  AI.chat(prompt).then(function (t) {
+    if (WC.key !== key) return;
+    WC.lexPend = false;
+    if (WC.lex) {
+      const ctx = String(t || '').trim().slice(0, 120);
+      if (!ctx) { wcRender(); toast('模型这次没给落点，稍后再点一次'); return; }
+      cacheSet(ctxKey, { ctx: ctx });
+      WC.ctx = ctx;
+    } else {
+      const p = parseLex(t || '');
+      if (!p.chain && !p.ctx) { wcRender(); toast('模型这次没给象义，稍后再点一次'); return; }
+      cacheSet(lexKey, p.chain);
+      cacheSet(ctxKey, { ctx: p.ctx });
+      WC.lex = p.chain;
+      WC.ctx = p.ctx;
+    }
+    wcRender();
+    /* 攒学习痕迹：象义进词条笔记，核心画面进释义，方便生词本回看 */
+    const v = S.vocab[key] || { word: word, status: 'new', createdAt: Date.now(), seen: 0 };
+    if (WC.ctx && !v.note) v.note = WC.ctx.slice(0, 70);
+    if (!v.gloss) {
+      /* 机翻兜底（以 ≈ 开头）不可靠，这时优先用象义链的核心画面 */
+      const isMT = /^\s*≈/.test(String(WC.cn || ''));
+      const fromCN = isMT ? '' : String(WC.cn || '').split(/[；;·]/)[0].trim();
+      const raw = fromCN || String(WC.lex || '').split('→')[0].trim();
+      v.gloss = raw.replace(/^[a-z]+\.\s*/i, '').trim().slice(0, 26);
+    }
+    S.vocab[key] = v;
+    save();
+  }).catch(function (err) {
+    if (WC.key !== key) return;
+    WC.lexPend = false;
+    wcRender();
+    toast('没取到象义：' + ((err && err.message) || err));
+  });
 }
 function strHash(s) {
   let h = 0;
   s = String(s || '');
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36);
-}
-function loadContext(key, word, sentence) {
-  const ck = 'ctx:' + key + ':' + strHash(sentence);
-  const engineFirst = trReady() && trCfg().priority === 'engine';
-  if (CACHE[ck]) {
-    WC.cn = CACHE[ck].cn || '';
-    WC.ctx = CACHE[ck].ctx || '';
-    WC.cnPending = false;
-    wcRender();
-    if (engineFirst && !WC.cn) trFillCN(key, word);
-    return;
-  }
-  if (engineFirst) trFillCN(key, word);
-  if (!AI.ready()) {
-    if (!engineFirst) WC.cnPending = false;
-    wcRender();
-    if (!engineFirst) {
-      if (trReady()) trFillCN(key, word);
-      else wcMachineCN(key, word);
-    }
-    return;
-  }
-  if (!engineFirst) WC.cnPending = true;
-  AI.chat(ctxPrompt(word, sentence)).then(function (t) {
-    const p = parseCtx(t);
-    cacheSet(ck, p);
-    if (WC.key !== key) return;
-    if (!WC.cn) WC.cn = p.cn;
-    WC.ctx = p.ctx;
-    WC.cnPending = false;
-    const v = S.vocab[key] || { word: word, status: 'new', createdAt: Date.now(), seen: 0 };
-    if (p.ctx && !v.note) v.note = p.ctx.slice(0, 70);
-    if (!v.gloss && (p.cn || p.ctx)) {
-      v.gloss = (p.cn ? p.cn.split(/[；;·]/)[0] : p.ctx).replace(/^[a-z]+\.\s*/i, '').trim().slice(0, 26);
-    }
-    S.vocab[key] = v;
-    save();
-    wcRender();
-  }).catch(function (err) {
-    if (WC.key !== key) return;
-    WC.cnPending = false;
-    WC.note = 'AI 没返回（' + ((err && err.message) || err) + '），中文改用机器翻译';
-    wcRender();
-    if (trReady()) trFillCN(key, word);
-    else wcMachineCN(key, word);
-  });
 }
 function wcMachineCN(key, word) {
   const ctrl = new AbortController();
@@ -3911,8 +5058,13 @@ function rangeRectAt(x, y) {
 }
 $('#wc-x').onclick = wcClose;
 $('#wcard').addEventListener('click', function (e) { if (e.target.closest('[data-wcclose]')) wcClose(); });
+/* 精读弹窗：× / 点遮罩 / ESC 都关 */
+$('#ac-x').onclick = acClose;
+$('#ac-bg').onclick = acClose;
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && $('#wcard') && $('#wcard').classList.contains('open')) wcClose();
+  if (e.key !== 'Escape') return;
+  if ($('#acard') && $('#acard').classList.contains('open')) { acClose(); return; }
+  if ($('#wcard') && $('#wcard').classList.contains('open')) wcClose();
 });
 window.addEventListener('resize', function () {
   if ($('#wcard') && $('#wcard').classList.contains('open')) wcPlace();
@@ -3948,7 +5100,7 @@ document.addEventListener('pointerup', function () { clearTimeout(wcLpTimer); wc
 document.addEventListener('pointercancel', function () { clearTimeout(wcLpTimer); wcLpStart = null; });
 
 
-/* ---------- 10. 精读解析 ---------- */
+/* ---------- 10. 精读解析（精读 / 结构 两档） ---------- */
 function analysisPrompt(sentence) {
   return '请对下面这个英文句子做精读解析，面向中文母语的英语学习者（CEFR ' + S.settings.cefr + '）。只输出下列小节，不要开场白，不要总结。\n\n' +
     '句子：' + sentence + '\n\n' +
@@ -3959,15 +5111,25 @@ function analysisPrompt(sentence) {
     '【简易英文重写】用 ' + S.settings.cefr + ' 水平以内的词汇重写，保持原意\n' +
     '【结构拆解】先给主干（主谓宾），再列修饰成分（从句、非谓语、介词短语）各自修饰谁';
 }
+/* 结构档：只解决“读不懂”，不重复翻译和赏析，输出更短 */
+function structurePrompt(sentence) {
+  return '只拆句子结构，不要整句翻译，不要讲修辞和文化。面向中文母语的英语学习者。只输出下列小节，不要开场白。\n\n' +
+    '句子：' + sentence + '\n\n' +
+    '【断句点】保留英文原句，在可以换气停顿的地方插入 |，最多 4 处\n' +
+    '【主干】一句话说清主谓宾（或主系表）：谁 + 做了什么 + 什么\n' +
+    '【修饰成分】每行一条，写成「原文 → 修饰谁 → 是什么成分（定语从句/状语/同位语/插入语/宾语从句等）」，最多 6 条\n' +
+    '【难点】1-2 条，指出这句子最容易读错的地方（省略、倒装、指代、分词归属等）';
+}
 function parseAnalysis(t) {
-  const keys = ['意群划分', '逐字直译', '通顺译文', '英语思维分析', '简易英文重写', '结构拆解'];
-  const pos = keys.map(k => ({ k: k, i: t.indexOf('【' + k + '】') })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
-  if (!pos.length) return { raw: t };
+  const re = /【([^】]{1,14})】/g;
+  const marks = [];
+  let m;
+  while ((m = re.exec(t))) marks.push({ k: m[1].trim(), i: m.index, e: re.lastIndex });
+  if (!marks.length) return { raw: t };
   const out = {};
-  pos.forEach((p, idx) => {
-    const s = p.i + ('【' + p.k + '】').length;
-    const e = idx + 1 < pos.length ? pos[idx + 1].i : t.length;
-    out[p.k] = t.slice(s, e).trim();
+  marks.forEach((p, idx) => {
+    const end = idx + 1 < marks.length ? marks[idx + 1].i : t.length;
+    out[p.k] = t.slice(p.e, end).trim();
   });
   return out;
 }
@@ -3977,64 +5139,210 @@ const ANA_META = {
   '通顺译文': { k: 'ty', ic: '📖' },
   '英语思维分析': { k: 'sw', ic: '🧠' },
   '简易英文重写': { k: 'rw', ic: '✏️' },
-  '结构拆解': { k: 'jg', ic: '🌲' }
+  '结构拆解': { k: 'jg', ic: '🌲' },
+  '断句点': { k: 'dj', ic: '⏸' },
+  '主干': { k: 'zg', ic: '🧱' },
+  '修饰成分': { k: 'xs', ic: '🌿' },
+  '难点': { k: 'nd', ic: '⚠️' }
 };
-function analysisHTML(p) {
+const ANA_ORDER_FULL = ['意群划分', '逐字直译', '通顺译文', '英语思维分析', '简易英文重写', '结构拆解'];
+const ANA_ORDER_STRUCT = ['断句点', '主干', '修饰成分', '结构拆解', '难点'];
+function analysisHTML(p, which) {
   if (p.raw) return '<div class="ana-sec"><div class="txt">' + esc(p.raw) + '</div></div>';
-  const order = ['意群划分', '逐字直译', '通顺译文', '英语思维分析', '简易英文重写', '结构拆解'];
-  return order.filter(k => p[k]).map(k => {
-    const en = (k === '意群划分' || k === '简易英文重写');
+  const order = which === 'struct' ? ANA_ORDER_STRUCT : ANA_ORDER_FULL;
+  const keys = order.filter(k => p[k])
+    .concat(Object.keys(p).filter(k => order.indexOf(k) < 0 && p[k]));
+  return keys.map(k => {
+    const en = (k === '意群划分' || k === '简易英文重写' || k === '断句点');
     const m = ANA_META[k] || { k: '', ic: '' };
-    return '<div class="ana-sec" data-k="' + m.k + '"><div class="lb"><span class="ic">' + m.ic + '</span>' + k + '</div><div class="txt ' + (en ? 'en' : '') + '">' + esc(p[k]) + '</div></div>';
+    return '<div class="ana-sec" data-k="' + m.k + '"><div class="lb"><span class="ic">' + m.ic + '</span>' + esc(k) + '</div><div class="txt ' + (en ? 'en' : '') + '">' + esc(p[k]) + '</div></div>';
   }).join('');
 }
-function showAnalysis(sentence, mode) {
-  const long = mode === 'long';
-  openDrawer(long ? '长难句解析' : '精读解析', '<div class="ana-src">' + esc(sentence) + '</div><div id="anabody"></div>');
-  const key = (long ? 'long:' : 'ana:') + sentence.trim();
-  if (CACHE[key]) return renderAna(CACHE[key], sentence, key, true);
-  aiBlock($('#anabody'), analysisPrompt(sentence), (txt) => {
+/* 当前抽屉在看哪一档，切换或关抽屉时自增，防止慢请求回来把内容写到错的档里 */
+/* 当前弹窗在看哪一句，关掉或换句时自增，防止慢请求回来把内容写进新一轮 */
+let anaState = { sentence: '', seq: 0, expanded: false };
+let ANA_FULL_TXT = '';
+let ANA_CLEAN = '';   /* 去重后的精读全文：复制 / 存笔记用这份 */
+/* 从【小节】格式的文本里整节删掉某一节 */
+function stripSec(txt, name) {
+  const re = new RegExp('【' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '】[\\s\\S]*?(?=【|$)');
+  return String(txt || '').replace(re, '').trim();
+}
+
+function showAnalysis(sentence) {
+  const s = String(sentence || '').trim();
+  if (!s) return;
+  /* 一屏只留一个浮层。先收别的浮层，再取号：
+     closeDrawer 自己也会让 anaState.seq 自增，顺序反了号就对不上，内容永远不回填 */
+  try { closeDrawer(); } catch (e) { }
+  try { wcClose(); } catch (e) { }
+  try { mkPopClose(); } catch (e) { }
+  try { closeMkCard(); } catch (e) { }
+  const seq = ++anaState.seq;
+  anaState.sentence = s;
+  anaState.expanded = false;
+  ANA_FULL_TXT = '';
+  ANA_CLEAN = '';
+  $('#ac-src').textContent = s;
+  $('#ac-body').innerHTML = '<div class="ac-loading">正在拆句子…</div>';
+  $('#ac-card').classList.remove('wide');
+  $('#ac-foot').innerHTML = '<span class="ac-hint">先看断在哪、主干是什么</span>';
+  const el = $('#acard');
+  el.hidden = false;
+  el.classList.add('open');
+  anaStructLoad(s, seq);
+}
+function acClose() {
+  const el = $('#acard');
+  if (!el) return;
+  el.classList.remove('open');
+  el.hidden = true;
+  anaState.seq++;
+}
+/* 第一段：只拆结构（断句点 / 主干 / 修饰成分 / 难点），不翻译不赏析 */
+function anaStructLoad(s, seq) {
+  const key = 'struct:' + s;
+  if (CACHE[key]) { acRenderStruct(CACHE[key], seq, true); return; }
+  aiBlock($('#ac-body'), structurePrompt(s), (txt) => {
+    if (seq !== anaState.seq) return;
     cacheSet(key, txt);
-    renderAna(txt, sentence, key, false);
+    acRenderStruct(txt, seq, false);
   });
 }
-function renderAna(txt, sentence, key, cached) {
-  const box = $('#anabody');
-  if (!box) return;
-  box.innerHTML =
-    (cached ? '<p class="muted" style="margin-bottom:12px">这句之前解析过，直接读缓存，没有消耗额度。</p>' : '') +
-    analysisHTML(parseAnalysis(txt)) +
-    '<div class="row" style="margin-top:8px"><button class="btn sm" id="ana-copy">复制全部</button>' +
-    '<button class="btn sm" id="ana-save">存为笔记</button>' +
-    '<button class="btn sm ghost" id="ana-retry">重新解析</button></div>';
-  $('#ana-copy').onclick = () => { copy(sentence + '\n\n' + txt); toast('已复制'); };
-  $('#ana-save').onclick = () => {
-    if (!currentItem || !pendingSel) return toast('请重新选中这句再试');
-    S.marks.push({ id: uid(), itemId: currentItem.id, pIndex: pendingSel.pIndex, start: pendingSel.start, end: pendingSel.end, text: sentence, color: 'b', note: txt, createdAt: Date.now() });
-    save(); renderCounts(); refreshReader(true); toast('已存为笔记');
+function djHTML(s) {
+  let t = String(s || '').replace(/\r/g, '').trim();
+  if (!t) return '';
+  t = t.replace(/^[\s"'“”‘’「」]+|[\s"'“”‘’「」]+$/g, '');
+  const parts = t.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2) {
+    return '<div class="ac-sec"><div class="ac-lb">断句</div><div class="ac-dj">' + esc(t) + '</div></div>';
+  }
+  return '<div class="ac-sec"><div class="ac-lb">断句</div><div class="ac-dj">' +
+    parts.map(x => '<span class="ac-seg">' + esc(x) + '</span>').join('<i class="ac-bar"></i>') +
+    '</div></div>';
+}
+function zgHTML(s) {
+  const t = String(s || '').trim();
+  if (!t) return '';
+  return '<div class="ac-sec"><div class="ac-lb">主干</div><div class="ac-zg">' +
+    esc(t).replace(/\n+/g, '<br>') + '</div></div>';
+}
+function xsHTML(s) {
+  const lines = String(s || '').split('\n')
+    .map(x => x.replace(/^[\s\-–—•·*]+/, '').replace(/^\d+[.、)）]\s*/, '').trim())
+    .filter(Boolean);
+  if (!lines.length) return '';
+  return '<div class="ac-sec"><div class="ac-lb">修饰成分</div><ul class="ac-xs">' +
+    lines.map((x, i) => '<li><span class="n">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>').join('') +
+    '</ul></div>';
+}
+function ndHTML(s) {
+  const t = String(s || '').trim();
+  if (!t) return '';
+  const lines = t.split('\n').map(x => x.replace(/^[\s\-–—•·*]+/, '').trim()).filter(Boolean);
+  const body = lines.length ? lines.map(x => '<p>' + esc(x) + '</p>').join('') : esc(t);
+  return '<div class="ac-sec"><div class="ac-lb">难点</div><div class="ac-nd">' + body + '</div></div>';
+}
+/* 底部那颗「展开精读」：用内联 SVG 而不是 emoji，免得上没有彩色字体的机器显示方块 */
+const AC_MORE_BTN = '<button class="ac-btn primary" id="ac-more">' +
+  '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M4 5.5h6a2 2 0 0 1 2 2V19a2.6 2.6 0 0 0-2.6-2.6H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V19a2.6 2.6 0 0 1 2.6-2.6H20z"/></svg>' +
+  '展开精读</button><span class="ac-hint">完整精读按需展开</span>';
+function acRenderStruct(txt, seq, cached) {
+  if (seq != null && seq !== anaState.seq) return;
+  const p = parseAnalysis(txt);
+  let h = (cached ? '<p class="ac-cache">这句之前拆过，直接读缓存，没消耗额度</p>' : '') +
+    djHTML(p['断句点']) + zgHTML(p['主干']) + xsHTML(p['修饰成分']) + ndHTML(p['难点']);
+  /* AI 没按【】格式回：原样显示，不硬掰 */
+  if (!p['断句点'] && !p['主干'] && !p['修饰成分']) {
+    h = (cached ? '<p class="ac-cache">这句之前拆过，直接读缓存，没消耗额度</p>' : '') +
+      '<div class="ana-sec"><div class="txt">' + esc(txt) + '</div></div>';
+  }
+  const box = $('#ac-body');
+  box.innerHTML = h;
+  box.scrollTop = 0;
+  $('#ac-foot').innerHTML = AC_MORE_BTN;
+  const b = $('#ac-more');
+  if (b) b.onclick = acExpand;
+}
+/* 第二段：按需展开完整精读（意群 / 逐字 / 通顺 / 思维 / 重写），结构拆解剔掉不重复 */
+function acExpand() {
+  if (anaState.expanded) return;
+  anaState.expanded = true;
+  $('#ac-card').classList.add('wide');
+  $('#ac-foot').innerHTML =
+    '<button class="ac-btn" id="ac-fold">收起</button>' +
+    '<button class="ac-btn" id="ac-copy">复制</button>' +
+    '<button class="ac-btn" id="ac-save">存笔记</button>' +
+    '<button class="ac-btn" id="ac-retry">重解</button>';
+  const fold = $('#ac-fold'); if (fold) fold.onclick = acFold;
+  const cp = $('#ac-copy'); if (cp) cp.onclick = () => { copy(anaState.sentence + '\n\n' + (ANA_CLEAN || ANA_FULL_TXT)); toast('已复制'); };
+  const sv = $('#ac-save'); if (sv) sv.onclick = anaSaveNote;
+  const rt = $('#ac-retry'); if (rt) rt.onclick = () => {
+    cacheDrop('ana:' + anaState.sentence);
+    anaState.expanded = false;
+    ANA_FULL_TXT = '';
+    ANA_CLEAN = '';
+    const old = $('#ac-more-box');
+    if (old) old.remove();
+    acExpand();
   };
-  $('#ana-retry').onclick = () => { cacheDrop(key); showAnalysis(sentence, key.indexOf('long:') === 0 ? 'long' : ''); };
+  let box = $('#ac-more-box');
+  if (!box) {
+    $('#ac-body').insertAdjacentHTML('beforeend', '<div id="ac-more-box"><div class="ac-loading">正在展开…</div></div>');
+    box = $('#ac-more-box');
+  } else {
+    box.style.display = '';
+  }
+  const key = 'ana:' + anaState.sentence;
+  if (CACHE[key]) { acRenderFull(CACHE[key], true); return; }
+  aiBlock(box, analysisPrompt(anaState.sentence), (txt) => {
+    cacheSet(key, txt);
+    acRenderFull(txt, false);
+  });
 }
-function translatePara(pIndex) {
-  const paras = getParas();
-  const text = paras[pIndex];
-  if (!text) return;
-  const key = 'tr:' + text.trim();
-  openDrawer('段落翻译', '<div class="ana-src">' + esc(text.slice(0, 180)) + (text.length > 180 ? '…' : '') + '</div><div id="trb"></div>');
-  if (CACHE[key]) return renderTr(CACHE[key], key, pIndex);
-  const prompt = '把下面这段英文翻译成自然的中文，只输出译文，不要解释：\n\n' + text;
-  aiBlock($('#trb'), prompt, (txt) => { cacheSet(key, txt); renderTr(txt, key, pIndex); });
-}
-function renderTr(txt, key, pIndex) {
-  const box = $('#trb');
+function acRenderFull(txt, cached) {
+  const box = $('#ac-more-box');
   if (!box) return;
-  box.innerHTML =
-    (CACHE[key] ? '<p class="muted" style="margin-bottom:12px">读的是缓存译文，没有消耗额度。</p>' : '') +
-    '<div class="ana-sec"><div class="txt">' + esc(txt) + '</div></div>' +
-    '<div class="row"><button class="btn sm" id="tr-copy">复制译文</button>' +
-    '<button class="btn sm ghost" id="tr-retry">重新翻译</button></div>';
-  $('#tr-copy').onclick = () => { copy(txt); toast('已复制'); };
-  $('#tr-retry').onclick = () => { cacheDrop(key); translatePara(pIndex); };
+  ANA_FULL_TXT = txt;
+  const p = parseAnalysis(txt);
+  delete p['结构拆解'];   /* 主干和修饰成分结构卡已经讲过，这里不再重复 */
+  /* 复制 / 存笔记也用去重后的这份，跟屏幕上看到的一致 */
+  ANA_CLEAN = stripSec(txt, '结构拆解');
+  box.innerHTML = '<div class="ac-cap">完整精读</div>' +
+    (cached ? '<p class="ac-cache">精读也读的缓存，没再消耗额度</p>' : '') + analysisHTML(p, 'full');
+  /* 只把「完整精读」标题带到视口上部，上面留一小截结构卡尾巴，用户知道结构还在上面 */
+  /* 展开后不主动滚动：卡片变高，结构卡和「完整精读」标题一屏内都在，往下滚就是精读 */
+  const bd = $('#ac-body');
+  if (bd) bd.scrollTop = 0;
+}
+function acFold() {
+  anaState.expanded = false;
+  $('#ac-card').classList.remove('wide');
+  const box = $('#ac-more-box');
+  if (box) box.style.display = 'none';
+  $('#ac-foot').innerHTML = AC_MORE_BTN;
+  const b = $('#ac-more');
+  if (b) b.onclick = acExpand;
+}
+function anaSaveNote() {
+  const sentence = anaState.sentence;
+  if (!currentItem) return toast('打开一本书再试');
+  let pIndex = -1, st = 0;
+  if (pendingSel && pendingSel.sentence === sentence) { pIndex = pendingSel.pIndex; st = pendingSel.start; }
+  else {
+    const ps = getParas();
+    for (let i = 0; i < ps.length; i++) {
+      const k = ps[i].indexOf(sentence);
+      if (k >= 0) { pIndex = i; st = k; break; }
+    }
+  }
+  if (pIndex < 0) return toast('没找到这句在原文的位置，请重新选中再试');
+  const body = (ANA_CLEAN || ANA_FULL_TXT || '').trim();
+  if (!body) return toast('还没有精读内容');
+  const m = { id: uid(), itemId: currentItem.id, pIndex: pIndex, start: st, end: st + sentence.length, text: sentence, color: 'b', note: body, createdAt: Date.now() };
+  saveMarkNote(m, body);
+  toast('已存为笔记 · 点文中蓝线可看');
 }
 
 /* ---------- 10.5 悬停提示 / 段落大意 / 词汇进度 / 校准 / CSV ---------- */
@@ -4057,16 +5365,127 @@ function hideTip() { const t = $('#tip'); if (t) t.style.display = 'none'; }
 
 function psumBox(i, scope) {
   const s = scope || document;
-  return s.querySelector('.psum[data-sum="' + i + '"]') || $('#psum-' + i);
+  /* 只在真正的正文里找，避免命中 #pg-src / 分页里的测量副本 */
+  return s.querySelector('#reader-body > .pblock .psum[data-sum="' + i + '"]') ||
+    s.querySelector('.pblock .psum[data-sum="' + i + '"]') || $('#psum-' + i);
 }
 function psumBtn(i, scope) {
   const s = scope || document;
-  return s.querySelector('.psum-btn[data-sum="' + i + '"]') || $('.psum-btn[data-sum="' + i + '"]');
+  return s.querySelector('#reader-body > .pblock .psum-btn[data-sum="' + i + '"]') ||
+    s.querySelector('.pblock .psum-btn[data-sum="' + i + '"]') || $('.psum-btn[data-sum="' + i + '"]');
 }
 function psumFill(i, html, scope) {
   const box = psumBox(i, scope);
   if (!box) return;
   box.innerHTML = html + '<button class="psum-close" data-sum="' + i + '">收起</button>';
+}
+
+/* ---------- 段落卡片：默认免费中文，AI 概括按次点 ----------
+   以前点一次大意就花一次 AI 额度，免费模型 50 次/天撑不住一本书。
+   现在主体是机翻（0 额度），想要一句话概括再单独点那个按钮。 */
+const PSUM = {};
+function psumHTML(i) {
+  const st = PSUM[i] || {};
+  let h = '<div class="psum-h"><span class="psum-tt">本段中文</span>' +
+    '<span class="psum-src">' + esc(st.src || '免费机翻 · 不耗 AI 额度') + '</span>' +
+    '<button class="psum-close" data-sum="' + i + '">收起</button></div>';
+  if (st.cn) h += '<div class="psum-cn">' + esc(st.cn) + '</div>';
+  else if (st.err) h += '<p class="err" style="margin:0 0 8px">没取到译文：' + esc(st.err) + '</p>';
+  else h += '<div class="psum-load">正在翻译这段…</div>';
+  if (st.aiPend) h += '<div class="psum-ai-out"><b>AI 概括</b> 正在概括…</div>';
+  else if (st.ai) h += '<div class="psum-ai-out"><b>AI 概括</b>' + esc(st.ai) + '</div>';
+  if (st.aitrPend) h += '<div class="psum-ai-out"><b>AI 精修</b> 正在翻译…</div>';
+  else if (st.aitr) h += '<div class="psum-ai-out"><b>AI 精修</b>' + esc(st.aitr) + '</div>';
+  h += '<div class="psum-acts"><button class="psum-ai" data-sum="' + i + '">' +
+    (st.ai ? '重新概括 · 消耗 1 次' : 'AI 一句话概括 · 消耗 1 次') + '</button>' +
+    '<button class="psum-ai psum-aitr" data-sum="' + i + '">' +
+    (st.aitr ? '重新精修 · 消耗 1 次' : 'AI 精修译文 · 消耗 1 次') + '</button>' +
+    (st.err ? '<button class="psum-again" data-sum="' + i + '">重试译文</button>' : '') +
+    '</div>';
+  return h;
+}
+function psumRender(i, scope) {
+  const box = psumBox(i, scope);
+  if (!box) return;
+  box.innerHTML = psumHTML(i);
+}
+function psumLoadTrans(i, scope) {
+  const text = (getParas()[i] || '').trim();
+  if (!text) return;
+  PSUM[i] = PSUM[i] || {};
+  PSUM[i].err = '';
+  PSUM[i].cn = '';
+  PSUM[i].src = '';
+  const hit = cacheGet('sen:' + text);
+  if (hit) { PSUM[i].cn = hit; PSUM[i].src = '本地缓存'; psumRender(i, scope); return; }
+  psumRender(i, scope);
+  trSentence(text).then(function (r) {
+    PSUM[i] = PSUM[i] || {};
+    PSUM[i].cn = r.cn;
+    PSUM[i].src = r.src;
+    PSUM[i].err = '';
+    psumRender(i, scope);
+  }).catch(function (err) {
+    PSUM[i] = PSUM[i] || {};
+    PSUM[i].cn = '';
+    PSUM[i].src = '';
+    PSUM[i].err = (err && err.message) || String(err);
+    psumRender(i, scope);
+  });
+}
+function psumLoadAI(i, scope) {
+  const text = (getParas()[i] || '').trim();
+  if (!text) return;
+  PSUM[i] = PSUM[i] || {};
+  if (!AI.ready()) {
+    toast('先在设置里填 AI 接口，才能用一句话概括');
+    return;
+  }
+  const key = 'sumai:' + text;
+  const hit = cacheGet(key);
+  if (hit) { PSUM[i].ai = hit; psumRender(i, scope); return; }
+  PSUM[i].aiPend = true;
+  psumRender(i, scope);
+  AI.chat('用中文一句话概括下面这段英文的大意，不超过 60 字。只输出这句话，不要解释、不要复述原文：\n\n' + text)
+    .then(function (t) {
+      cacheSet(key, t);
+      PSUM[i].aiPend = false;
+      PSUM[i].ai = t;
+      psumRender(i, scope);
+    })
+    .catch(function (err) {
+      PSUM[i].aiPend = false;
+      PSUM[i].err = '';
+      psumRender(i, scope);
+      toast('概括失败：' + ((err && err.message) || err));
+    });
+}
+/* AI 精修译文：手动一次、结果留在卡片里，不再点空白就烧额度 */
+function psumLoadAITr(i, scope) {
+  const text = (getParas()[i] || '').trim();
+  if (!text) return;
+  PSUM[i] = PSUM[i] || {};
+  if (!AI.ready()) {
+    toast('先在设置里填 AI 接口，才能用 AI 精修译文');
+    return;
+  }
+  const key = 'aitr:' + text;
+  const hit = cacheGet(key);
+  if (hit) { PSUM[i].aitr = hit; psumRender(i, scope); return; }
+  PSUM[i].aitrPend = true;
+  psumRender(i, scope);
+  AI.chat('把下面这段英文翻译成自然、准确的中文，只输出译文，不要解释、不要复述原文：\n\n' + text)
+    .then(function (t) {
+      cacheSet(key, t);
+      PSUM[i].aitrPend = false;
+      PSUM[i].aitr = t;
+      psumRender(i, scope);
+    })
+    .catch(function (err) {
+      PSUM[i].aitrPend = false;
+      psumRender(i, scope);
+      toast('AI 精修失败：' + ((err && err.message) || err));
+    });
 }
 function toggleParaSummary(i, scope) {
   if (!currentItem) return;
@@ -4080,15 +5499,10 @@ function toggleParaSummary(i, scope) {
   }
   box.hidden = false;
   if (btn) { btn.classList.add('show'); btn.style.display = 'none'; }
-  const text = getParas()[i];
+  const text = (getParas()[i] || '').trim();
   if (!text) return;
-  const key = 'sum:' + text.trim();
-  if (CACHE[key]) return psumFill(i, esc(CACHE[key]));
-  if (!AI.ready()) return psumFill(i, '<p class="muted" style="margin:0">没配置 AI 接口。填好设置后，这里会自动出中文大意。</p>');
-  psumFill(i, '<span class="ai-loading" style="padding:0">AI 思考中…</span>');
-  AI.chat('用中文一句话概括下面这段英文的大意，不超过 60 字。只输出这句话，不要解释、不要复述原文：\n\n' + text)
-    .then(t => { cacheSet(key, t); psumFill(i, esc(t), scope); })
-    .catch(err => psumFill(i, '<p class="err" style="margin:0">段落大意生成失败：' + esc(err.message || err) + '</p>', scope));
+  if (PSUM[i] && PSUM[i].cn) { psumRender(i, scope); return; }
+  psumLoadTrans(i, scope);
 }
 
 function vocabStats() {
@@ -4157,7 +5571,7 @@ function calibrateWise() {
     wiseSave();
     S.settings.wise = true;
     save(); applySettings(); refreshReader(true);
-    const wb = $('#r-wise'); if (wb) wb.classList.add('on');
+    updateVocabUI();
     $('#calb').innerHTML = '<p class="muted">已补 ' + n + ' 个词的释义，正文里它们上方现在有灰色小字了。</p>';
   });
 }
@@ -4268,67 +5682,193 @@ function autoGloss() {
       S.vocab[k] = v; n++;
     });
     S.settings.inlineGloss = true;
+    S.settings.wise = true;
     save(); applySettings(); renderCounts(); refreshReader(true);
-    const btn = $('#r-gloss'); if (btn) btn.classList.add('on');
+    updateVocabUI();
     $('#agb').innerHTML = '<p class="muted">已为 ' + n + ' 个词补上行内释义，正文中它们上方现在有小字了。生词也一并进了词汇本。</p>';
   });
 }
 
 /* ---------- 12. 笔记 ---------- */
-function openNoteEditor(sel) {
+function openNoteEditor(sel, mark) {
+  if (!currentItem) return;
+  let m = mark || S.marks.find(x => x.itemId === currentItem.id && x.pIndex === sel.pIndex && x.start === sel.start && x.end === sel.end);
+  if (!m) {
+    m = { id: uid(), itemId: currentItem.id, pIndex: sel.pIndex, start: sel.start, end: sel.end, text: sel.text, color: 'p', note: '', createdAt: Date.now() };
+  } else if (mark) {
+    /* 读到的选区比已有划线大：把划线一起扩到并集，笔记和划线才对得上 */
+    const st = Math.min(m.start, sel.start), en = Math.max(m.end, sel.end);
+    if (st !== m.start || en !== m.end) {
+      m.start = st; m.end = en;
+      m.text = (getParas()[sel.pIndex] || m.text || '').slice(st, en);
+    }
+  }
+  try { window.getSelection().removeAllRanges(); } catch (e) { }
+  editMarkNote(m);
+}
+/* 写/改一条划线的笔记；第一次保存时才真正落库，取消不会留下空划线 */
+function editMarkNote(m) {
+  const isNew = !S.marks.some(x => x.id === m.id);
   openModal(
-    '<h3>写笔记</h3><p class="m-sub">' + esc(sel.text.slice(0, 120)) + '</p>' +
-    '<textarea id="note-ta" placeholder="这句话的结构、用法，或者你想记住的点…"></textarea>' +
+    '<h3>' + (m.note ? '改笔记' : '写笔记') + '</h3><p class="m-sub">' + esc((m.text || '').slice(0, 120)) + '</p>' +
+    '<textarea id="note-ta" placeholder="这句话的结构、用法，或者你想记住的点…">' + esc(m.note || '') + '</textarea>' +
     '<div class="m-foot"><button class="btn" data-close>取消</button><button class="btn primary" id="note-save">保存</button></div>'
   );
   const ta = $('#note-ta');
   ta.focus();
   $('#note-save').onclick = () => {
     const txt = ta.value.trim();
-    if (!txt) return toast('写点什么再保存');
-    if (!currentItem) return;
-    let m = S.marks.find(x => x.itemId === currentItem.id && x.pIndex === sel.pIndex && x.start === sel.start && x.end === sel.end);
-    if (!m) {
-      m = { id: uid(), itemId: currentItem.id, pIndex: sel.pIndex, start: sel.start, end: sel.end, text: sel.text, color: 'p', createdAt: Date.now() };
-      S.marks.push(m);
-    }
-    m.note = txt; m.updatedAt = Date.now();
-    save(); renderCounts(); refreshReader(true); closeModal();
-    window.getSelection().removeAllRanges();
-    toast('笔记已保存');
+    if (!txt && isNew) { closeModal(); toast('没写内容，没有保存'); return; }
+    saveMarkNote(m, txt);
+    closeModal();
+    /* 笔记抽屉开着的，改完就地刷新，别让抽屉还显示旧内容 */
+    if (!$('#drawer').hidden && $('#drawer-title').textContent === '笔记') showNoteDrawer(m);
+    toast(txt ? '笔记已保存' : '已清空笔记');
   };
+}
+/* 落库：新划线若和已有划线重叠，就并进那一条，笔记接在后面，不产生两条叠着的线 */
+function saveMarkNote(m, txt) {
+  if (!currentItem) return;
+  if (S.marks.some(x => x.id === m.id)) {
+    m.note = txt;
+    m.updatedAt = Date.now();
+    save(); renderCounts(); refreshReader(true);
+    return;
+  }
+  const hit = overlapMarks(m.pIndex, m.start, m.end).filter(x => x.id !== m.id);
+  if (hit.length) {
+    const keep = hit[0];
+    const ids = hit.map(x => x.id);
+    keep.start = Math.min(m.start, ...hit.map(x => x.start));
+    keep.end = Math.max(m.end, ...hit.map(x => x.end));
+    keep.text = (getParas()[m.pIndex] || keep.text || '').slice(keep.start, keep.end);
+    keep.note = [keep.note, txt].filter(Boolean).join('\n\n');
+    keep.updatedAt = Date.now();
+    S.marks = S.marks.filter(x => x.id === keep.id || !ids.includes(x.id));
+    save(); renderCounts(); refreshReader(true);
+    return;
+  }
+  S.marks.push(m);
+  m.note = txt;
+  m.updatedAt = Date.now();
+  save(); renderCounts(); refreshReader(true);
 }
 function showNoteDrawer(m) {
   openDrawer('笔记', '<div class="quote">' + esc(m.text) + '</div>' +
-    '<div class="ana-sec"><div class="txt">' + esc(m.note) + '</div></div>' +
+    '<div class="ana-sec"><div class="txt">' + esc(m.note || '') + '</div></div>' +
     '<div class="row"><button class="btn sm" id="nd-edit">改笔记</button>' +
+    '<button class="btn sm" id="nd-loc">定位原文</button>' +
     '<button class="btn sm" data-say="' + esc(m.text) + '">🔊 朗读原句</button>' +
-    '<button class="btn sm danger" id="nd-del">删掉这条</button></div>');
-  $('#nd-edit').onclick = () => {
-    openModal('<h3>改笔记</h3><p class="m-sub">' + esc(m.text.slice(0, 120)) + '</p><textarea id="note-ta">' + esc(m.note) + '</textarea>' +
-      '<div class="m-foot"><button class="btn" data-close>取消</button><button class="btn primary" id="note-save">保存</button></div>');
-    $('#note-save').onclick = () => {
-      m.note = $('#note-ta').value.trim(); save(); closeModal(); refreshReader(true); showNoteDrawer(m);
-    };
+    '<button class="btn sm danger" id="nd-del">删除</button></div>');
+  $('#nd-edit').onclick = () => editMarkNote(m);
+  $('#nd-loc').onclick = () => {
+    closeDrawer();
+    const offs = paraOffsets();
+    jumpTo((offs[m.pIndex] || 0) + (m.start || 0));
+    flashMark(m.id);
   };
-  $('#nd-del').onclick = () => {
-    S.marks = S.marks.filter(x => x.id !== m.id);
-    save(); renderCounts(); refreshReader(true); closeDrawer(); toast('已删除');
-  };
+  $('#nd-del').onclick = () => { closeDrawer(); deleteMark(m); };
   const sy = $('#drawer-body [data-say]');
   if (sy) sy.onclick = () => speak(sy.dataset.say);
 }
-function renderNotes() {
-  const all = S.marks.filter(m => m.note).sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
+/* ---------- 「标注」：当前这本书的划线 + 笔记，点一行直接跳回那道划线 ---------- */
+let MKF = { only: false, bound: false };   /* only: false=全部标注 true=只有写了笔记的 */
+function openMarkList() {
+  const it = currentItem;
+  const pop = $('#mkpop');
+  if (!it || !pop) return;
+  const all = S.marks.filter(m => m.itemId === it.id)
+    .slice().sort((a, b) => ((a.pIndex || 0) - (b.pIndex || 0)) || ((a.start || 0) - (b.start || 0)));
+  const noted = all.filter(m => (m.note || '').trim());
+  const list = MKF.only ? noted : all;
+  const chips =
+    '<div class="mkf">' +
+      '<button class="chip ' + (MKF.only ? '' : 'on') + '" data-mkf="0">全部 ' + all.length + '</button>' +
+      '<button class="chip ' + (MKF.only ? 'on' : '') + '" data-mkf="1">有笔记 ' + noted.length + '</button>' +
+    '</div>';
+  const rows = list.length
+    ? '<div class="mkl">' + list.map(m => {
+        const q = (m.text || '').replace(/\s+/g, ' ').trim();
+        const n = (m.note || '').split('\n')[0].trim();
+        return '<div class="mki" data-mj="' + m.id + '">' +
+          '<i class="mkd ' + (m.color || 'y') + '"></i><div class="mkt">' +
+            '<div class="mkq">' + esc(q.length > 70 ? q.slice(0, 70) + '…' : q) + '</div>' +
+            (n ? '<div class="mkn">' + esc(n.length > 64 ? n.slice(0, 64) + '…' : n) + '</div>' : '') +
+          '</div></div>';
+      }).join('') + '</div>'
+    : '<div class="empty">' + (MKF.only ? '还没有写过笔记的标注' : '这本书还没有标注。选中一句 → 划线即可') + '</div>';
+  pop.innerHTML =
+    '<div class="mph"><b>标注 · ' + all.length + ' 处</b><button id="mpx" title="关闭">×</button></div>' +
+    chips + rows;
+  pop.hidden = false;
+  /* 贴着按钮左缘、下缘展开，右边界不出屏 */
+  const mb = $('#r-mark');
+  if (mb) {
+    const r = mb.getBoundingClientRect();
+    const w = pop.offsetWidth || 384;
+    pop.style.left = Math.round(Math.max(8, Math.min(r.left - 6, window.innerWidth - w - 8))) + 'px';
+    pop.style.top = Math.round(r.bottom + 6) + 'px';
+  }
+  /* 一屏只留一个浮层 */
+  if (typeof wcClose === 'function') { try { wcClose(); } catch (e) { } }
+  try { closeMkCard(); } catch (e) { }
+  $('#mpx').onclick = mkPopClose;
+  $$('#mkpop [data-mkf]').forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    MKF.only = b.dataset.mkf === '1';
+    openMarkList();
+  });
+  $$('#mkpop [data-mj]').forEach(el => el.onclick = () => goMark(el.dataset.mj));
+  if (!MKF.bound) {
+    MKF.bound = true;
+    document.addEventListener('click', (e) => {
+      const p = $('#mkpop');
+      if (!p || p.hidden) return;
+      if (p.contains(e.target)) return;
+      p.hidden = true;
+    });
+  }
+}
+function mkPopClose() {
+  const p = $('#mkpop');
+  if (p) p.hidden = true;
+}
+/* 点一条：收面板 → 落到那道划线 → 闪一下 → 划线旁就地弹出小卡片（笔记在第一行） */
+function goMark(id) {
+  const m = S.marks.find(x => x.id === id);
+  if (!m || !currentItem) return;
+  mkPopClose();
+  if (m.itemId !== currentItem.id) return;
+  const offs = paraOffsets();
+  jumpTo((offs[m.pIndex] || 0) + (m.start || 0), { silent: true });
+  let tries = 0;
+  const land = () => {
+    const el = visibleMarkEl(m.id);
+    if (!el) { if (tries++ < 20) setTimeout(land, 80); else toast('没找到那道划线，可能已被删除'); return; }
+    el.scrollIntoView({ block: 'center' });      /* 滚到屏幕中间，避开顶栏和底栏 */
+    el.classList.add('mark-flash');
+    setTimeout(() => el.classList.remove('mark-flash'), 1500);
+    openMkCard(m, el);
+  };
+  setTimeout(land, 160);
+}
+function renderNotes() {  const all = S.marks.filter(m => m.note).sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
   const list = all;
   $('#view-notes').innerHTML =
-    '<div class="page"><div class="page-head"><div><h1>笔记</h1><p class="sub">共 ' + all.length + ' 条 · 点一条回到原文</p></div></div>' +
+    '<div class="page"><div class="page-head"><div><h1>笔记</h1><p class="sub">共 ' + all.length + ' 条 · 点一条展开全文</p></div></div>' +
     (list.length ? '<div class="list">' + list.map(m => {
       const it = S.items.find(i => i.id === m.itemId);
-      return '<div class="note-item" data-jump="' + m.itemId + '|' + m.pIndex + '">' +
+      /* 列表只显示笔记第一行，展开才给全文，避免英文被硬切断 */
+      const first = (m.note || '').split('\n')[0];
+      const brief = first.length > 56 ? first.slice(0, 56) + '…' : first + (m.note.indexOf('\n') >= 0 ? ' …' : '');
+      return '<div class="note-item" data-note="' + m.id + '">' +
         '<div class="nh"><b>' + esc(it ? it.title : '（已删除的篇目）') + '</b><i>' + fmtDate(m.updatedAt || m.createdAt) + '</i></div>' +
-        '<div class="q">' + esc(m.text.slice(0, 160)) + (m.text.length > 160 ? '…' : '') + '</div>' +
-        '<div class="nn">' + esc(m.note.slice(0, 200)) + (m.note.length > 200 ? '…' : '') + '</div>' +
+        '<div class="q">' + esc(m.text.length > 160 ? m.text.slice(0, 160) + '…' : m.text) + '</div>' +
+        '<div class="nn">' + esc(brief) + '</div>' +
+        '<div class="nn-full">' + esc(m.note) + '</div>' +
+        '<div class="note-foot"><span class="hint">点卡片收起</span>' +
+          '<button class="btn sm ghost" data-jump="' + m.itemId + '|' + m.pIndex + '|' + m.id + '">看原文</button>' +
+        '</div>' +
         '</div>';
     }).join('') + '</div>' : '<div class="empty">还没有笔记。选中一句 → 笔记</div>') +
     '</div>';
@@ -4502,7 +6042,6 @@ function renderSettings() {
       '<div class="field"><label>行内释义</label><button class="switch ' + (st.inlineGloss ? 'on' : '') + '" data-toggle="inlineGloss"></button><span class="muted">第 1 次遇到的词上方浮小字，不打断阅读</span></div>' +
       '<div class="field"><label>重逢高亮</label><button class="switch ' + (st.review ? 'on' : '') + '" data-toggle="review"></button><span class="muted">遇到 2 次以上的词加淡黄底，悬停看释义和原句</span></div>' +
       '<div class="field"><label>词义提示</label><button class="switch ' + (st.wise ? 'on' : '') + '" data-toggle="wise"></button><span class="muted">难词上方灰色小字（Word Wise）</span></div>' +
-      '<div class="field"><label>点击段落翻译</label><button class="switch ' + (st.clickTranslate ? 'on' : '') + '" data-toggle="clickTranslate"></button><span class="muted">开启后单击段落，右侧出中文译文</span></div>' +
     '</div>' +
 
     '<div class="card"><h3>AI 接口（可选）</h3>' +
@@ -4535,6 +6074,10 @@ function renderSettings() {
       '</div></div>' +
       '<div class="field"><label>中转地址</label><input class="text-in" data-tr="relay" value="' + esc(tc.relay) + '" placeholder="https://你的worker.workers.dev"></div>' +
       '<p class="muted" style="margin:0 0 10px">百度、有道、DeepL、火山这四个接口实测都不返回 Access-Control-Allow-Origin，浏览器直连（尤其手机）一定被拦。填一个自己部署的中转地址就通：把仓库里的 relay-worker.js 粘到 Cloudflare Workers 免费版即可，Key 仍然只从你的浏览器发出。</p>' +
+      '<div class="field"><label>允许发送正文</label><div class="sw-row">' +
+        '<button class="sw ' + (tc.allowSend !== false ? 'on' : '') + '" id="tr-allow">' + (tc.allowSend !== false ? '开' : '关') + '</button>' +
+        '<span class="muted" style="margin-left:8px">查词卡里的「本句译文」和工具栏「译」会把原文发到 MyMemory 或上面选的引擎。关掉后只用本地缓存，不向外部发送任何正文，代价是没译过的句子翻不出来。</span>' +
+      '</div></div>' +
       '<div class="row" style="margin-top:4px"><button class="btn sm" id="tr-test">测试翻译</button><span class="muted" id="tr-state">' +
         (trReady() ? '当前：' + trName() + '，已填 Key' : '当前：未配置，走免费机翻') + '</span></div>' +
     '</div>' +
@@ -4558,8 +6101,7 @@ function renderSettings() {
     save(); applySettings(); renderSettings();
     if ((k === 'inlineGloss' || k === 'review' || k === 'wise') && view === 'reader') {
       refreshReader(true);
-      const map = { inlineGloss: '#r-gloss', review: '#r-review', wise: '#r-wise' };
-      const btn = $(map[k]); if (btn) btn.classList.toggle('on', S.settings[k]);
+      updateVocabUI();
     }
   });
   const lvt = $('#lvl-test');
@@ -4625,6 +6167,13 @@ function renderSettings() {
     S.settings.tr.deepl.plan = b.dataset.trplan;
     save(); renderSettings();
   });
+  const tra = $('#tr-allow');
+  if (tra) tra.onclick = () => {
+    S.settings.tr = S.settings.tr || {};
+    S.settings.tr.allowSend = !(S.settings.tr.allowSend !== false);
+    save(); renderSettings();
+    toast(S.settings.tr.allowSend ? '已允许发送正文（译文可用）' : '已关闭：只用本地缓存，不再外发正文');
+  };
   const trt = $('#tr-test');
   if (trt) trt.onclick = async () => {
     const el = $('#tr-state');
@@ -4679,6 +6228,7 @@ function importJSON() {
           items: d.items, vocab: d.vocab || {}, marks: d.marks || [], log: d.log || {}
         };
         S.settings.ai = Object.assign({}, DEFAULT.settings.ai, S.settings.ai || {});
+        normalizeMarks();
         save(); applySettings(); recountVocab(); go('home');
         toast('已导入 ' + d.items.length + ' 项内容');
       } catch (e) {
@@ -5259,14 +6809,22 @@ document.addEventListener('click', (e) => {
   }
   const jp = e.target.closest('[data-jump]');
   if (jp) {
-    const [id, pi] = jp.dataset.jump.split('|');
+    const [id, pi, mid] = jp.dataset.jump.split('|');
     openItem(id);
-    setTimeout(() => {
-      const p = $('#reader-body p[data-i="' + pi + '"]');
-      if (p) p.scrollIntoView({ block: 'center' });
-    }, 80);
+    /* 不能靠 scrollIntoView：分页模式下真正显示的是 #pg-stage 里重排的副本，
+       .pblock 那份是隐藏的，滚它等于没滚。统一走 jumpTo（按字符位置落到对应页/段）。*/
+    const offs = paraOffsets();
+    const m = (S.marks || []).find(x => x.id === mid);
+    const pos = m && typeof m.start === 'number'
+      ? (offs[m.pIndex] || 0) + m.start
+      : (offs[+pi] || 0);
+    jumpTo(pos);
+    flashMark(mid);
     return;
   }
+  /* 笔记页：点卡片就地展开全文，不跳走 */
+  const ni = e.target.closest('[data-note]');
+  if (ni) { ni.classList.toggle('open'); return; }
   const nv = e.target.closest('[data-nav]');
   if (nv) { go(nv.dataset.nav); return; }
   const op = e.target.closest('[data-open]');
